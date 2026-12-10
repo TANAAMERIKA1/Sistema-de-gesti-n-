@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de Procesos - SGI | UVAQ</title>
+  <style>
+    :root {
+      --uvaq-azul: #003893;
+      --uvaq-azul-oscuro: #00235e;
+      --uvaq-azul-suave: #EBF1FA;
+      --uvaq-amarillo: #F5B800;
+      --uvaq-blanco: #FFFFFF;
+      --fondo-pagina: #F8FAFC;
+      --fondo-sidebar: #F1F5F9;
+      --borde-suave: #CBD5E1;
+      --texto-principal: #1E293B;
+      --texto-secundario: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo-pagina);
+      color: var(--texto-principal);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Barra superior institucional limpia */
+    .topbar {
+      background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%);
+      border-bottom: 4px solid var(--uvaq-amarillo);
+      color: var(--uvaq-blanco);
+      height: 64px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 35, 94, 0.14);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--uvaq-blanco);
+      font-size: 1.35rem;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--uvaq-blanco);
+    }
+
+    .brand-mini img {
+      width: 40px;
+      height: 40px;
+      background: var(--uvaq-blanco);
+      border-radius: 50%;
+      padding: 3px;
+      border: 2px solid var(--uvaq-amarillo);
+      object-fit: contain;
+    }
+
+    .brand-mini span {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .topbar-nav a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--uvaq-amarillo);
+    }
+
+    /* Estructura general */
+    .layout-wrapper {
+      display: flex;
+      flex-grow: 1;
+    }
+
+    /* Menú lateral izquierdo */
+    .sidebar {
+      width: 250px;
+      background-color: var(--fondo-sidebar);
+      border-right: 1px solid #E2E8F0;
+      padding: 22px 14px;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+      border-right: none;
+    }
+
+    .sidebar-section {
+      margin-bottom: 22px;
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--uvaq-azul);
+      padding: 8px 10px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      margin-top: 2px;
+    }
+
+    .sidebar-list li a {
+      display: block;
+      padding: 8px 12px 8px 18px;
+      color: var(--texto-secundario);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .sidebar-list li a:hover,
+    .sidebar-list li a.active {
+      background-color: var(--uvaq-azul-suave);
+      color: var(--uvaq-azul);
+      font-weight: 600;
+    }
+
+    /* Área central */
+    .content-area {
+      flex-grow: 1;
+      padding: 32px 36px;
+      max-width: 1360px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .header-bar h1 {
+      font-size: 1.75rem;
+      color: var(--uvaq-azul-oscuro);
+      font-weight: 700;
+    }
+
+    .header-bar p {
+      color: var(--texto-secundario);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    /* Buscador rápido */
+    .search-box {
+      position: relative;
+      width: 290px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid var(--borde-suave);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      background-color: var(--uvaq-blanco);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--uvaq-azul);
+      box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.1);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--texto-secundario);
+    }
+
+    /* Cuadrícula de 3 columnas paralelas (Diseño diagrama) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* Tarjeta con etiqueta vertical lateral */
+    .pillar-card {
+      display: flex;
+      background-color: var(--uvaq-blanco);
+      border: 1px solid #D5E2F2;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 56, 147, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0, 56, 147, 0.11);
+    }
+
+    /* Franja lateral con texto vertical */
+    .pillar-vertical-label {
+      background: linear-gradient(180deg, var(--uvaq-azul) 0%, var(--uvaq-azul-oscuro) 100%);
+      border-right: 4px solid var(--uvaq-amarillo);
+      color: var(--uvaq-blanco);
+      width: 54px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .pillar-vertical-label span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Contenedor de la lista de procesos */
+    .pillar-content {
+      flex-grow: 1;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pillar-list li.hidden {
+      display: none;
+    }
+
+    .pillar-list li a {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--texto-principal);
+      font-size: 0.91rem;
+      line-height: 1.35;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .pillar-list li a:hover {
+      background-color: var(--uvaq-azul-suave);
+      border-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+      font-weight: 500;
+      transform: translateX(3px);
+    }
+
+    .num-tag {
+      background-color: var(--uvaq-azul-suave);
+      color: var(--uvaq-azul);
+      font-weight: 700;
+      font-size: 0.78rem;
+      min-width: 24px;
+      height: 22px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .pillar-list li a:hover .num-tag {
+      background-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    /* Responsividad para pantallas medianas y móviles */
+    @media (max-width: 1150px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .pillar-vertical-label {
+        width: 48px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 64px;
+        bottom: 0;
+        left: 0;
+        z-index: 90;
+        box-shadow: 4px 0 16px rgba(0,0,0,0.1);
+      }
+      .sidebar.collapsed {
+        width: 0;
+      }
+      .content-area {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="btnMenu" title="Mostrar/Ocultar menú lateral">☰</button>
+      <a href="index.html" class="brand-mini">
+        <img src="escudo-uvaq.png" alt="Escudo UVAQ">
+        <span>SGI · Universidad Vasco de Quiroga</span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav">
+      <a href="index.html">Inicio</a>
+    </nav>
+  </header>
+
+  <!-- Estructura principal -->
+  <div class="layout-wrapper">
+    
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Procesos</div>
+        <ul class="sidebar-list">
+          <li><a href="#" class="active">Mapa General</a></li>
+          <li><a href="#col-soporte">Soporte (10)</a></li>
+          <li><a href="#col-operativo">Operativo (14)</a></li>
+          <li><a href="#col-estrategico">Estratégico (10)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Atención y Mejora</div>
+        <ul class="sidebar-list">
+          <li><a href="#">Buzón de Quejas y Sugerencias</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Área de contenido -->
+    <main class="content-area">
+      <div class="header-bar">
+        <div>
+          <h1>Sistema de Gestión Integrado</h1>
+          <p>Selecciona un proceso para consultar su ficha, diagrama y formatos</p>
+        </div>
+
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" placeholder="Buscar proceso...">
+        </div>
+      </div>
+
+      <!-- 3 Columnas con etiqueta vertical a la izquierda -->
+      <div class="pillars-grid">
+
+        <!-- COLUMNA 1: SOPORTE -->
+        <section class="pillar-card" id="col-soporte">
+          <div class="pillar-vertical-label">
+            <span>SOPORTE</span>
+          </div>
+          <div class="pillar-content">
+            <ul class="pillar-list">
+              <li><a href="#"><span class="num-tag">1</span>Mantenimiento Correctivo y Preventivo</a></li>
+              <li><a href="#"><span class="num-tag">2</span>Compras</a></li>
+              <li><a href="#"><span class="num-tag">3</span>Selección y promoción de personal</a></li>
+              <li><a href="#"><span class="num-tag">4</span>Capacitación de personal</a></li>
+              <li><a href="#"><span class="num-tag">5</span>Cobranza</a></li>
+              <li><a href="#"><span class="num-tag">6</span>Quejas, felicitaciones, sugerencias y apelaciones</a></li>
+              <li><a href="#"><span class="num-tag">7</span>Cambios al sistema de gestión</a></li>
+              <li><a href="#"><span class="num-tag">8</span>Salidas no conformes</a></li>
+              <li><a href="#"><span class="num-tag">9</span>Requisición de Acciones Correctivas</a></li>
+              <li><a href="#"><span class="num-tag">10</span>Control de información documentada</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- COLUMNA 2: OPERATIVO -->
+        <section class="pillar-card" id="col-operativo">
+          <div class="pillar-vertical-label">
+            <span>OPERATIVO</span>
+          </div>
+          <div class="pillar-content">
+            <ul class="pillar-list">
+              <li><a href="#"><span class="num-tag">1</span>Promoción de la oferta educativa</a></li>
+              <li><a href="#"><span class="num-tag">2</span>Admisión de estudiantes</a></li>
+              <li><a href="#"><span class="num-tag">3</span>Inscripción</a></li>
+              <li><a href="#"><span class="num-tag">4</span>Reinscripción</a></li>
+              <li><a href="#"><span class="num-tag">5</span>Gestión del curso</a></li>
+              <li><a href="#"><span class="num-tag">6</span>Servicio social</a></li>
+              <li><a href="#"><span class="num-tag">7</span>Asesorías</a></li>
+              <li><a href="#"><span class="num-tag">8</span>Tutorías</a></li>
+              <li><a href="#"><span class="num-tag">9</span>Evaluación docente</a></li>
+              <li><a href="#"><span class="num-tag">10</span>Atención de necesidades especiales</a></li>
+              <li><a href="#"><span class="num-tag">11</span>Proyectos de investigación</a></li>
+              <li><a href="#"><span class="num-tag">12</span>Prácticas profesionales</a></li>
+              <li><a href="#"><span class="num-tag">13</span>Titulación</a></li>
+              <li><a href="#"><span class="num-tag">14</span>Seguimiento de egresados</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- COLUMNA 3: ESTRATÉGICO -->
+        <section class="pillar-card" id="col-estrategico">
+          <div class="pillar-vertical-label">
+            <span>ESTRATÉGICO</span>
+          </div>
+          <div class="pillar-content">
+            <ul class="pillar-list">
+              <li><a href="#"><span class="num-tag">1</span>Análisis de contexto UVAQ</a></li>
+              <li><a href="#"><span class="num-tag">2</span>Gestión de riesgos y oportunidades</a></li>
+              <li><a href="#"><span class="num-tag">3</span>Planeación anual</a></li>
+              <li><a href="#"><span class="num-tag">4</span>Procesos contables</a></li>
+              <li><a href="#"><span class="num-tag">5</span>Desarrollo de auditorías</a></li>
+              <li><a href="#"><span class="num-tag">6</span>Evaluación del desempeño</a></li>
+              <li><a href="#"><span class="num-tag">7</span>Análisis de cumplimiento legal</a></li>
+              <li><a href="#"><span class="num-tag">8</span>Diseño de productos o servicios</a></li>
+              <li><a href="#"><span class="num-tag">9</span>Comunicación</a></li>
+              <li><a href="#"><span class="num-tag">10</span>Mejora Continua</a></li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Mostrar / Ocultar menú lateral
+    const btnMenu = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    btnMenu.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+    });
+
+    // Filtro de búsqueda en tiempo real
+    const searchInput = document.getElementById('searchInput');
+    const processItems = document.querySelectorAll('.pillar-list li');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      processItems.forEach(item => {
+        const text = item.textContent.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (text.includes(term)) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

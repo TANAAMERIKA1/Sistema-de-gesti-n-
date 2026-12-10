@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentos del Proceso - SGI | UVAQ</title>
+  <style>
+    :root {
+      --uvaq-azul: #003893;
+      --uvaq-azul-oscuro: #00235e;
+      --uvaq-azul-suave: #EBF1FA;
+      --uvaq-amarillo: #F5B800;
+      --uvaq-blanco: #FFFFFF;
+      --fondo-pagina: #F8FAFC;
+      --fondo-sidebar: #F1F5F9;
+      --borde-suave: #CBD5E1;
+      --texto-principal: #1E293B;
+      --texto-secundario: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo-pagina);
+      color: var(--texto-principal);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Barra superior institucional */
+    .topbar {
+      background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%);
+      border-bottom: 4px solid var(--uvaq-amarillo);
+      color: var(--uvaq-blanco);
+      height: 64px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 35, 94, 0.14);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--uvaq-blanco);
+      font-size: 1.35rem;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--uvaq-blanco);
+    }
+
+    .brand-mini img {
+      width: 40px;
+      height: 40px;
+      background: var(--uvaq-blanco);
+      border-radius: 50%;
+      padding: 3px;
+      border: 2px solid var(--uvaq-amarillo);
+      object-fit: contain;
+    }
+
+    .brand-mini span {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .topbar-nav a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--uvaq-amarillo);
+    }
+
+    /* Layout */
+    .layout-wrapper {
+      display: flex;
+      flex-grow: 1;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: var(--fondo-sidebar);
+      border-right: 1px solid #E2E8F0;
+      padding: 22px 14px;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+      border-right: none;
+    }
+
+    .sidebar-section {
+      margin-bottom: 22px;
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--uvaq-azul);
+      padding: 8px 10px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+    }
+
+    .sidebar-list li a {
+      display: block;
+      padding: 8px 12px 8px 18px;
+      color: var(--texto-secundario);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-radius: 6px;
+    }
+
+    .sidebar-list li a:hover {
+      background-color: var(--uvaq-azul-suave);
+      color: var(--uvaq-azul);
+      font-weight: 600;
+    }
+
+    /* Contenido principal */
+    .content-area {
+      flex-grow: 1;
+      padding: 36px 48px;
+      max-width: 1050px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--uvaq-azul);
+      font-weight: 600;
+      font-size: 0.92rem;
+      background-color: var(--uvaq-azul-suave);
+      padding: 8px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+      background-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    .process-header-card {
+      background: var(--uvaq-blanco);
+      border: 1px solid #D5E2F2;
+      border-left: 6px solid var(--uvaq-azul);
+      border-radius: 12px;
+      padding: 26px 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(0, 56, 147, 0.05);
+    }
+
+    .category-pill {
+      display: inline-block;
+      background-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .process-header-card h1 {
+      font-size: 1.7rem;
+      color: var(--uvaq-azul-oscuro);
+      margin-bottom: 8px;
+    }
+
+    .process-header-card p {
+      color: var(--texto-secundario);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Tabla / Lista de Documentos */
+    .docs-container {
+      background: var(--uvaq-blanco);
+      border: 1px solid #D5E2F2;
+      border-top: 4px solid var(--uvaq-amarillo);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 4px 14px rgba(0, 56, 147, 0.05);
+    }
+
+    .docs-container h2 {
+      font-size: 1.2rem;
+      color: var(--uvaq-azul);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .doc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 16px 20px;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .doc-item:hover {
+      border-color: var(--uvaq-azul);
+      background-color: #F8FAFC;
+    }
+
+    .doc-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .doc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background-color: var(--uvaq-azul-suave);
+      color: var(--uvaq-azul);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .doc-title {
+      font-weight: 600;
+      color: var(--texto-principal);
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .doc-meta {
+      font-size: 0.82rem;
+      color: var(--texto-secundario);
+    }
+
+    .btn-open-doc {
+      background-color: var(--uvaq-azul);
+      color: var(--uvaq-blanco);
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-open-doc:hover {
+      background-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 64px;
+        bottom: 0;
+        left: 0;
+        z-index: 90;
+      }
+      .sidebar.collapsed {
+        width: 0;
+      }
+      .content-area {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="btnMenu">☰</button>
+      <a href="index.html" class="brand-mini">
+        <img src="escudo-uvaq.png" alt="Escudo UVAQ">
+        <span>SGI · Universidad Vasco de Quiroga</span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav">
+      <a href="procesos.html">Mapa de Procesos</a>
+      <a href="index.html">Inicio</a>
+    </nav>
+  </header>
+
+  <div class="layout-wrapper">
+    <!-- Menú lateral -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Procesos</div>
+        <ul class="sidebar-list">
+          <li><a href="procesos.html">← Volver al Mapa General</a></li>
+          <li><a href="procesos.html#col-soporte">Soporte (10)</a></li>
+          <li><a href="procesos.html#col-operativo">Operativo (14)</a></li>
+          <li><a href="procesos.html#col-estrategico">Estratégico (10)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Atención y Mejora</div>
+        <ul class="sidebar-list">
+          <li><a href="detalle-proceso.html?id=quejas">Buzón de Quejas y Sugerencias</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Contenido -->
+    <main class="content-area">
+      <a href="procesos.html" class="btn-back">← Regresar al Mapa de Procesos</a>
+
+      <div class="process-header-card">
+        <span class="category-pill" id="procCategory">Categoría</span>
+        <h1 id="procTitle">Cargando proceso...</h1>
+        <p id="procDesc">Documentos normativos, procedimientos y formatos vigentes asociados a este proceso.</p>
+      </div>
+
+      <div class="docs-container">
+        <h2>Documentos y Formatos Disponibles</h2>
+        <div class="doc-list" id="docList">
+          <!-- Los documentos se generan automáticamente aquí -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Toggle menú lateral
+    document.getElementById('btnMenu').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+
+    // BASE DE DATOS DE PROCESOS CON MÚLTIPLES DOCUMENTOS
+    // Aquí puedes agregar o editar los documentos de cada proceso fácilmente
+    const baseProcesos = {
+      "mantenimiento": {
+        categoria: "Proceso de Soporte",
+        titulo: "1. Mantenimiento Correctivo y Preventivo",
+        descripcion: "Lineamientos y formatos para la solicitud, programación y seguimiento del mantenimiento de infraestructura y equipo.",
+        documentos: [
+          { codigo: "PR-SOP-01", nombre: "Procedimiento de Mantenimiento Preventivo y Correctivo", tipo: "PDF", archivo: "docs/PR-SOP-01.pdf" },
+          { codigo: "FO-SOP-01A", nombre: "Formato de Solicitud de Mantenimiento", tipo: "DOCX", archivo: "docs/FO-SOP-01A.docx" },
+          { codigo: "FO-SOP-01B", nombre: "Bitácora Anual de Mantenimiento", tipo: "XLSX", archivo: "docs/FO-SOP-01B.xlsx" }
+        ]
+      },
+      "compras": {
+        categoria: "Proceso de Soporte",
+        titulo: "2. Compras",
+        descripcion: "Gestión de adquisiciones, evaluación de proveedores y requisiciones de bienes y servicios institucionales.",
+        documentos: [
+          { codigo: "PR-SOP-02", nombre: "Procedimiento General de Compras", tipo: "PDF", archivo: "docs/PR-SOP-02.pdf" },
+          { codigo: "FO-SOP-02A", nombre: "Formato de Requisición de Compra", tipo: "PDF", archivo: "docs/FO-SOP-02A.pdf" },
+          { codigo: "FO-SOP-02B", nombre: "Catálogo y Evaluación de Proveedores", tipo: "PDF", archivo: "docs/FO-SOP-02B.pdf" }
+        ]
+      },
+      "quejas": {
+        categoria: "Proceso de Soporte",
+        titulo: "6. Quejas, felicitaciones, sugerencias y apelaciones",
+        descripcion: "Mecanismos de atención a la comunidad universitaria y público general para la mejora del servicio.",
+        documentos: [
+          { codigo: "PR-SOP-06", nombre: "Procedimiento de Atención a Quejas y Sugerencias", tipo: "PDF", archivo: "docs/PR-SOP-06.pdf" },
+          { codigo: "FO-SOP-06A", nombre: "Cédula de Registro de Queja o Apelación", tipo: "PDF", archivo: "docs/FO-SOP-06A.pdf" }
+        ]
+      },
+      "admision": {
+        categoria: "Proceso Operativo",
+        titulo: "2. Admisión de estudiantes",
+        descripcion: "Requisitos, etapas de evaluación diagnóstica y dictamen de ingreso para aspirantes de nuevo ingreso.",
+        documentos: [
+          { codigo: "PR-OPE-02", nombre: "Procedimiento de Admisión de Estudiantes", tipo: "PDF", archivo: "docs/PR-OPE-02.pdf" },
+          { codigo: "IN-OPE-02A", nombre: "Instructivo de Aplicación de Examen Diagnóstico", tipo: "PDF", archivo: "docs/IN-OPE-02A.pdf" },
+          { codigo: "FO-OPE-02B", nombre: "Lista de Cotejo de Expediente de Nuevo Ingreso", tipo: "PDF", archivo: "docs/FO-OPE-02B.pdf" }
+        ]
+      },
+      "titulacion": {
+        categoria: "Proceso Operativo",
+        titulo: "13. Titulación",
+        descripcion: "Modalidades de titulación, requisitos académicos y trámites para la obtención de grado.",
+        documentos: [
+          { codigo: "PR-OPE-13", nombre: "Procedimiento de Titulación", tipo: "PDF", archivo: "docs/PR-OPE-13.pdf" },
+          { codigo: "RE-OPE-13", nombre: "Reglamento General de Titulación UVAQ", tipo: "PDF", archivo: "docs/RE-OPE-13.pdf" },
+          { codigo: "FO-OPE-13A", nombre: "Solicitud de Registro de Modalidad de Titulación", tipo: "DOCX", archivo: "docs/FO-OPE-13A.docx" }
+        ]
+      }
+      // Puedes seguir agregando más claves aquí (ej: "inscripcion", "servicio-social", "auditorias", etc.)
+    };
+
+    // Leer el parámetro ?id= de la URL
+    const params = new URLSearchParams(window.location.search);
+    const idProceso = params.get('id');
+    const info = baseProcesos[idProceso];
+
+    const docListContainer = document.getElementById('docList');
+
+    if (info) {
+      document.getElementById('procCategory').textContent = info.categoria;
+      document.getElementById('procTitle').textContent = info.titulo;
+      document.getElementById('procDesc').textContent = info.descripcion;
+
+      info.documentos.forEach(doc => {
+        const item = document.createElement('div');
+        item.className = 'doc-item';
+        item.innerHTML = `
+          <div class="doc-info">
+            <div class="doc-icon">${doc.tipo}</div>
+            <div>
+              <div class="doc-title">${doc.nombre}</div>
+              <div class="doc-meta">Código: ${doc.codigo} · Formato ${doc.tipo}</div>
+            </div>
+          </div>
+          <a href="${doc.archivo}" target="_blank" class="btn-open-doc">Abrir documento ↗</a>
+        `;
+        docListContainer.appendChild(item);
+      });
+    } else {
+      document.getElementById('procCategory').textContent = "Repositorio Documental";
+      document.getElementById('procTitle').textContent = "Documentos del Proceso";
+      docListContainer.innerHTML = `
+        <p style="color: #64748B;">Aún no se han cargado archivos para este identificador. Agrega su entrada en el objeto <code>baseProcesos</code> dentro de <code>detalle-proceso.html</code>.</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
