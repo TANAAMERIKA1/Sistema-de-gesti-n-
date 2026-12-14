@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa de Procesos - SGI | UVAQ</title>
+  <title>Mapa de Procesos - Sistema de Gestión FCyT | UVAQ</title>
   <style>
     :root {
       --uvaq-azul: #003893;
@@ -33,7 +33,7 @@
       min-height: 100vh;
     }
 
-    /* Barra superior institucional limpia */
+    /* Barra superior institucional */
     .topbar {
       background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%);
       border-bottom: 4px solid var(--uvaq-amarillo);
@@ -231,7 +231,7 @@
       color: var(--texto-secundario);
     }
 
-    /* Cuadrícula de 3 columnas paralelas (Diseño diagrama) */
+    /* Cuadrícula de 3 columnas paralelas */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -239,7 +239,6 @@
       align-items: stretch;
     }
 
-    /* Tarjeta con etiqueta vertical lateral */
     .pillar-card {
       display: flex;
       background-color: var(--uvaq-blanco);
@@ -255,7 +254,6 @@
       box-shadow: 0 10px 26px rgba(0, 56, 147, 0.11);
     }
 
-    /* Franja lateral con texto vertical */
     .pillar-vertical-label {
       background: linear-gradient(180deg, var(--uvaq-azul) 0%, var(--uvaq-azul-oscuro) 100%);
       border-right: 4px solid var(--uvaq-amarillo);
@@ -278,7 +276,6 @@
       white-space: nowrap;
     }
 
-    /* Contenedor de la lista de procesos */
     .pillar-content {
       flex-grow: 1;
       padding: 20px 18px;
@@ -299,8 +296,9 @@
 
     .pillar-list li a {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       padding: 8px 10px;
       border-radius: 7px;
       text-decoration: none;
@@ -309,6 +307,12 @@
       line-height: 1.35;
       border: 1px solid transparent;
       transition: all 0.18s ease;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
 
     .pillar-list li a:hover {
@@ -339,7 +343,26 @@
       color: var(--uvaq-azul-oscuro);
     }
 
-    /* Responsividad para pantallas medianas y móviles */
+    /* Indicador sutil de tipo de enlace (PDF único vs Carpeta/Múltiples) */
+    .doc-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .badge-pdf {
+      background-color: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .badge-multi {
+      background-color: #E0E7FF;
+      color: #1E40AF;
+    }
+
     @media (max-width: 1150px) {
       .pillars-grid {
         grid-template-columns: 1fr;
@@ -376,7 +399,7 @@
       <button class="menu-toggle" id="btnMenu" title="Mostrar/Ocultar menú lateral">☰</button>
       <a href="index.html" class="brand-mini">
         <img src="escudo-uvaq.png" alt="Escudo UVAQ">
-        <span>SGI · Universidad Vasco de Quiroga</span>
+        <span>Sistema de Gestión FCyT · UVAQ</span>
       </a>
     </div>
 
@@ -393,7 +416,7 @@
       <div class="sidebar-section">
         <div class="sidebar-title">Procesos</div>
         <ul class="sidebar-list">
-          <li><a href="#" class="active">Mapa General</a></li>
+          <li><a href="procesos.html" class="active">Mapa General</a></li>
           <li><a href="#col-soporte">Soporte (10)</a></li>
           <li><a href="#col-operativo">Operativo (14)</a></li>
           <li><a href="#col-estrategico">Estratégico (10)</a></li>
@@ -403,7 +426,7 @@
       <div class="sidebar-section">
         <div class="sidebar-title">Atención y Mejora</div>
         <ul class="sidebar-list">
-          <li><a href="#">Buzón de Quejas y Sugerencias</a></li>
+          <li><a href="detalle-proceso.html?id=quejas">Buzón de Quejas y Sugerencias</a></li>
         </ul>
       </div>
     </aside>
@@ -412,8 +435,8 @@
     <main class="content-area">
       <div class="header-bar">
         <div>
-          <h1>Sistema de Gestión Integrado</h1>
-          <p>Selecciona un proceso para consultar su ficha, diagrama y formatos</p>
+          <h1>Sistema de Gestión FCyT</h1>
+          <p>Selecciona un proceso para abrir su documento o repositorio de formatos</p>
         </div>
 
         <div class="search-box">
@@ -422,7 +445,7 @@
         </div>
       </div>
 
-      <!-- 3 Columnas con etiqueta vertical a la izquierda -->
+      <!-- 3 Columnas -->
       <div class="pillars-grid">
 
         <!-- COLUMNA 1: SOPORTE -->
@@ -432,16 +455,16 @@
           </div>
           <div class="pillar-content">
             <ul class="pillar-list">
-              <li><a href="#"><span class="num-tag">1</span>Mantenimiento Correctivo y Preventivo</a></li>
-              <li><a href="#"><span class="num-tag">2</span>Compras</a></li>
-              <li><a href="#"><span class="num-tag">3</span>Selección y promoción de personal</a></li>
-              <li><a href="#"><span class="num-tag">4</span>Capacitación de personal</a></li>
-              <li><a href="#"><span class="num-tag">5</span>Cobranza</a></li>
-              <li><a href="#"><span class="num-tag">6</span>Quejas, felicitaciones, sugerencias y apelaciones</a></li>
-              <li><a href="#"><span class="num-tag">7</span>Cambios al sistema de gestión</a></li>
-              <li><a href="#"><span class="num-tag">8</span>Salidas no conformes</a></li>
-              <li><a href="#"><span class="num-tag">9</span>Requisición de Acciones Correctivas</a></li>
-              <li><a href="#"><span class="num-tag">10</span>Control de información documentada</a></li>
+              <li><a href="detalle-proceso.html?id=mantenimiento"><span class="item-left"><span class="num-tag">1</span>Mantenimiento Correctivo y Preventivo</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="detalle-proceso.html?id=compras"><span class="item-left"><span class="num-tag">2</span>Compras</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="docs/seleccion-personal.pdf" target="_blank"><span class="item-left"><span class="num-tag">3</span>Selección y promoción de personal</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/capacitacion.pdf" target="_blank"><span class="item-left"><span class="num-tag">4</span>Capacitación de personal</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/cobranza.pdf" target="_blank"><span class="item-left"><span class="num-tag">5</span>Cobranza</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="detalle-proceso.html?id=quejas"><span class="item-left"><span class="num-tag">6</span>Quejas, felicitaciones, sugerencias y apelaciones</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="docs/cambios-sgi.pdf" target="_blank"><span class="item-left"><span class="num-tag">7</span>Cambios al sistema de gestión</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/salidas-no-conformes.pdf" target="_blank"><span class="item-left"><span class="num-tag">8</span>Salidas no conformes</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/acciones-correctivas.pdf" target="_blank"><span class="item-left"><span class="num-tag">9</span>Requisición de Acciones Correctivas</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="detalle-proceso.html?id=control-documentos"><span class="item-left"><span class="num-tag">10</span>Control de información documentada</span><span class="doc-badge badge-multi">Docs</span></a></li>
             </ul>
           </div>
         </section>
@@ -453,20 +476,20 @@
           </div>
           <div class="pillar-content">
             <ul class="pillar-list">
-              <li><a href="#"><span class="num-tag">1</span>Promoción de la oferta educativa</a></li>
-              <li><a href="#"><span class="num-tag">2</span>Admisión de estudiantes</a></li>
-              <li><a href="#"><span class="num-tag">3</span>Inscripción</a></li>
-              <li><a href="#"><span class="num-tag">4</span>Reinscripción</a></li>
-              <li><a href="#"><span class="num-tag">5</span>Gestión del curso</a></li>
-              <li><a href="#"><span class="num-tag">6</span>Servicio social</a></li>
-              <li><a href="#"><span class="num-tag">7</span>Asesorías</a></li>
-              <li><a href="#"><span class="num-tag">8</span>Tutorías</a></li>
-              <li><a href="#"><span class="num-tag">9</span>Evaluación docente</a></li>
-              <li><a href="#"><span class="num-tag">10</span>Atención de necesidades especiales</a></li>
-              <li><a href="#"><span class="num-tag">11</span>Proyectos de investigación</a></li>
-              <li><a href="#"><span class="num-tag">12</span>Prácticas profesionales</a></li>
-              <li><a href="#"><span class="num-tag">13</span>Titulación</a></li>
-              <li><a href="#"><span class="num-tag">14</span>Seguimiento de egresados</a></li>
+              <li><a href="docs/promocion-oferta.pdf" target="_blank"><span class="item-left"><span class="num-tag">1</span>Promoción de la oferta educativa</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="detalle-proceso.html?id=admision"><span class="item-left"><span class="num-tag">2</span>Admisión de estudiantes</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="detalle-proceso.html?id=inscripcion"><span class="item-left"><span class="num-tag">3</span>Inscripción</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="docs/reinscripcion.pdf" target="_blank"><span class="item-left"><span class="num-tag">4</span>Reinscripción</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="detalle-proceso.html?id=gestion-curso"><span class="item-left"><span class="num-tag">5</span>Gestión del curso</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="detalle-proceso.html?id=servicio-social"><span class="item-left"><span class="num-tag">6</span>Servicio social</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="docs/asesorias.pdf" target="_blank"><span class="item-left"><span class="num-tag">7</span>Asesorías</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/tutorias.pdf" target="_blank"><span class="item-left"><span class="num-tag">8</span>Tutorías</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/evaluacion-docente.pdf" target="_blank"><span class="item-left"><span class="num-tag">9</span>Evaluación docente</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/necesidades-especiales.pdf" target="_blank"><span class="item-left"><span class="num-tag">10</span>Atención de necesidades especiales</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="detalle-proceso.html?id=investigacion"><span class="item-left"><span class="num-tag">11</span>Proyectos de investigación</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="detalle-proceso.html?id=practicas"><span class="item-left"><span class="num-tag">12</span>Prácticas profesionales</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="detalle-proceso.html?id=titulacion"><span class="item-left"><span class="num-tag">13</span>Titulación</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="docs/egresados.pdf" target="_blank"><span class="item-left"><span class="num-tag">14</span>Seguimiento de egresados</span><span class="doc-badge badge-pdf">PDF</span></a></li>
             </ul>
           </div>
         </section>
@@ -478,16 +501,16 @@
           </div>
           <div class="pillar-content">
             <ul class="pillar-list">
-              <li><a href="#"><span class="num-tag">1</span>Análisis de contexto UVAQ</a></li>
-              <li><a href="#"><span class="num-tag">2</span>Gestión de riesgos y oportunidades</a></li>
-              <li><a href="#"><span class="num-tag">3</span>Planeación anual</a></li>
-              <li><a href="#"><span class="num-tag">4</span>Procesos contables</a></li>
-              <li><a href="#"><span class="num-tag">5</span>Desarrollo de auditorías</a></li>
-              <li><a href="#"><span class="num-tag">6</span>Evaluación del desempeño</a></li>
-              <li><a href="#"><span class="num-tag">7</span>Análisis de cumplimiento legal</a></li>
-              <li><a href="#"><span class="num-tag">8</span>Diseño de productos o servicios</a></li>
-              <li><a href="#"><span class="num-tag">9</span>Comunicación</a></li>
-              <li><a href="#"><span class="num-tag">10</span>Mejora Continua</a></li>
+              <li><a href="docs/contexto-uvaq.pdf" target="_blank"><span class="item-left"><span class="num-tag">1</span>Análisis de contexto UVAQ</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="detalle-proceso.html?id=riesgos"><span class="item-left"><span class="num-tag">2</span>Gestión de riesgos y oportunidades</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="docs/planeacion-anual.pdf" target="_blank"><span class="item-left"><span class="num-tag">3</span>Planeación anual</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/procesos-contables.pdf" target="_blank"><span class="item-left"><span class="num-tag">4</span>Procesos contables</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="detalle-proceso.html?id=auditorias"><span class="item-left"><span class="num-tag">5</span>Desarrollo de auditorías</span><span class="doc-badge badge-multi">Docs</span></a></li>
+              <li><a href="docs/evaluacion-desempeno.pdf" target="_blank"><span class="item-left"><span class="num-tag">6</span>Evaluación del desempeño</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/cumplimiento-legal.pdf" target="_blank"><span class="item-left"><span class="num-tag">7</span>Análisis de cumplimiento legal</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/diseno-servicios.pdf" target="_blank"><span class="item-left"><span class="num-tag">8</span>Diseño de productos o servicios</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="docs/comunicacion.pdf" target="_blank"><span class="item-left"><span class="num-tag">9</span>Comunicación</span><span class="doc-badge badge-pdf">PDF</span></a></li>
+              <li><a href="detalle-proceso.html?id=mejora-continua"><span class="item-left"><span class="num-tag">10</span>Mejora Continua</span><span class="doc-badge badge-multi">Docs</span></a></li>
             </ul>
           </div>
         </section>
@@ -497,14 +520,12 @@
   </div>
 
   <script>
-    // Mostrar / Ocultar menú lateral
     const btnMenu = document.getElementById('btnMenu');
     const sidebar = document.getElementById('sidebar');
     btnMenu.addEventListener('click', () => {
       sidebar.classList.toggle('collapsed');
     });
 
-    // Filtro de búsqueda en tiempo real
     const searchInput = document.getElementById('searchInput');
     const processItems = document.querySelectorAll('.pillar-list li');
 
