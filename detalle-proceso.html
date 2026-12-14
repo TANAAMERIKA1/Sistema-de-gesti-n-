@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Documentos del Proceso - SGI | UVAQ</title>
+  <title>Documentos del Proceso - Sistema de Gestión FCyT | UVAQ</title>
   <style>
     :root {
       --uvaq-azul: #003893;
@@ -223,7 +223,7 @@
       line-height: 1.5;
     }
 
-    /* Tabla / Lista de Documentos */
+    /* Lista de Documentos */
     .docs-container {
       background: var(--uvaq-blanco);
       border: 1px solid #D5E2F2;
@@ -337,7 +337,7 @@
       <button class="menu-toggle" id="btnMenu">☰</button>
       <a href="index.html" class="brand-mini">
         <img src="escudo-uvaq.png" alt="Escudo UVAQ">
-        <span>SGI · Universidad Vasco de Quiroga</span>
+        <span>Sistema de Gestión FCyT · UVAQ</span>
       </a>
     </div>
 
@@ -363,7 +363,7 @@
       <div class="sidebar-section">
         <div class="sidebar-title">Atención y Mejora</div>
         <ul class="sidebar-list">
-          <li><a href="detalle-proceso.html?id=quejas">Buzón de Quejas y Sugerencias</a></li>
+          <li><a href="buzon.html">Buzón de Quejas y Sugerencias</a></li>
         </ul>
       </div>
     </aside>
@@ -394,7 +394,6 @@
     });
 
     // BASE DE DATOS DE PROCESOS CON MÚLTIPLES DOCUMENTOS
-    // Aquí puedes agregar o editar los documentos de cada proceso fácilmente
     const baseProcesos = {
       "mantenimiento": {
         categoria: "Proceso de Soporte",
@@ -445,10 +444,8 @@
           { codigo: "FO-OPE-13A", nombre: "Solicitud de Registro de Modalidad de Titulación", tipo: "DOCX", archivo: "docs/FO-OPE-13A.docx" }
         ]
       }
-      // Puedes seguir agregando más claves aquí (ej: "inscripcion", "servicio-social", "auditorias", etc.)
     };
 
-    // Leer el parámetro ?id= de la URL
     const params = new URLSearchParams(window.location.search);
     const idProceso = params.get('id');
     const info = baseProcesos[idProceso];
