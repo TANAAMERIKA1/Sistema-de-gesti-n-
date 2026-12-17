@@ -316,9 +316,14 @@
       transition: all 0.2s;
     }
 
-    .btn-submit:hover {
+    .btn-submit:hover:not(:disabled) {
       background-color: var(--uvaq-amarillo);
       color: var(--uvaq-azul-oscuro);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-back {
@@ -501,7 +506,7 @@
             <div class="section-divider">2. Relación con la Facultad</div>
             <div class="form-grid">
               <div class="form-group full-width">
-                <label for="relación">Especifique su relación con la UVAQ / FCyT <span class="req">*</span></label>
+                <label for="relacion">Especifique su relación con la UVAQ / FCyT <span class="req">*</span></label>
                 <select id="relacion" class="form-control">
                   <option value="" selected disabled>Seleccione una opción</option>
                   <option value="Personal Administrativo / Operativo">Personal Administrativo / Operativo</option>
@@ -597,6 +602,9 @@
   </main>
 
   <script>
+    // 👇 PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT (/exec)
+    const URL_GOOGLE_SCRIPT = 'PEGA_AQUI_TU_URL_EXEC';
+
     const params = new URLSearchParams(window.location.search);
     const perfilInicial = params.get('usuario') || 'estudiante';
 
@@ -655,42 +663,79 @@
       charCount.textContent = descripcion.value.length;
     });
 
-    // Envío y generación de comprobante con folio
+    // Envío a Google Sheets y generación de comprobante con folio
     const form = document.getElementById('buzonForm');
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      const btnSubmit = form.querySelector('.btn-submit');
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Enviando registro...';
 
       const folio = `FCYT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
       const tipo = document.querySelector('input[name="tipoRegistro"]:checked').value;
       const perfilTexto = perfilSelect.options[perfilSelect.selectedIndex].text;
 
-      document.getElementById('folioGenerado').textContent = folio;
-
-      let detalleExtra = '';
+      let datosExtraTexto = '';
+      let detalleExtraHTML = '';
       if (perfilSelect.value === 'estudiante') {
-        detalleExtra = `<strong>Matrícula:</strong> ${document.getElementById('matricula').value} · <strong>Semestre:</strong> ${document.getElementById('semestre').value}<br>
-                        <strong>Programa:</strong> ${document.getElementById('programa').value}<br>`;
+        const mat = document.getElementById('matricula').value;
+        const sem = document.getElementById('semestre').value;
+        const prog = document.getElementById('programa').value;
+        datosExtraTexto = `Matrícula: ${mat} | Semestre: ${sem} | ${prog}`;
+        detalleExtraHTML = `<strong>Matrícula:</strong> ${mat} · <strong>Semestre:</strong> ${sem}<br><strong>Programa:</strong> ${prog}<br>`;
       } else if (perfilSelect.value === 'docente') {
-        detalleExtra = `<strong>Academia:</strong> ${document.getElementById('academia').value}<br>`;
+        const numEmp = document.getElementById('numEmpleado').value;
+        const acad = document.getElementById('academia').value;
+        datosExtraTexto = numEmp ? `No. Empleado: ${numEmp} | Academia: ${acad}` : `Academia: ${acad}`;
+        detalleExtraHTML = `<strong>Academia:</strong> ${acad}<br>`;
       } else {
-        detalleExtra = `<strong>Relación:</strong> ${document.getElementById('relacion').value}<br>`;
+        const rel = document.getElementById('relacion').value;
+        datosExtraTexto = `Relación: ${rel}`;
+        detalleExtraHTML = `<strong>Relación:</strong> ${rel}<br>`;
       }
 
-      document.getElementById('resumenEnvio').innerHTML = `
-        <strong>Tipo de registro:</strong> ${tipo}<br>
-        <strong>Perfil:</strong> ${perfilTexto}<br>
-        <strong>Solicitante:</strong> ${document.getElementById('nombre').value}<br>
-        ${detalleExtra}
-        <strong>Correo de contacto:</strong> ${document.getElementById('correo').value} · <strong>Tel:</strong> ${document.getElementById('telefono').value}<br>
-        <strong>Área involucrada:</strong> ${document.getElementById('areaAtencion').value}<br>
-        <hr style="margin: 10px 0; border: none; border-top: 1px solid #E2E8F0;">
-        <strong>Descripción registrada:</strong><br>
-        <span style="color: #334155;">${descripcion.value}</span>
-      `;
+      const payload = {
+        folio: folio,
+        tipo: tipo,
+        perfil: perfilTexto,
+        nombre: document.getElementById('nombre').value,
+        correo: document.getElementById('correo').value,
+        telefono: document.getElementById('telefono').value,
+        datosExtra: datosExtraTexto,
+        area: document.getElementById('areaAtencion').value,
+        fechaHechos: document.getElementById('fechaHechos').value,
+        descripcion: descripcion.value
+      };
 
-      document.getElementById('formContainer').style.display = 'none';
-      document.getElementById('successPanel').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try {
+        await fetch(URL_GOOGLE_SCRIPT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('folioGenerado').textContent = folio;
+        document.getElementById('resumenEnvio').innerHTML = `
+          <strong>Tipo de registro:</strong> ${tipo}<br>
+          <strong>Perfil:</strong> ${perfilTexto}<br>
+          <strong>Solicitante:</strong> ${payload.nombre}<br>
+          ${detalleExtraHTML}
+          <strong>Correo de contacto:</strong> ${payload.correo} · <strong>Tel:</strong> ${payload.telefono}<br>
+          <strong>Área involucrada:</strong> ${payload.area}<br>
+          <hr style="margin: 10px 0; border: none; border-top: 1px solid #E2E8F0;">
+          <strong>Descripción registrada:</strong><br>
+          <span style="color: #334155;">${payload.descripcion}</span>
+        `;
+
+        document.getElementById('formContainer').style.display = 'none';
+        document.getElementById('successPanel').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        alert('Ocurrió un problema de conexión al enviar tu registro. Intenta nuevamente.');
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Enviar registro';
+      }
     });
   </script>
 
