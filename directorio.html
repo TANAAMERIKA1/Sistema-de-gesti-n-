@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directorio FCyT - Sistema de Gestión | UVAQ</title>
+  <style>
+    :root {
+      --uvaq-azul: #003893;
+      --uvaq-azul-oscuro: #00235e;
+      --uvaq-azul-suave: #EBF1FA;
+      --uvaq-amarillo: #F5B800;
+      --uvaq-blanco: #FFFFFF;
+      --fondo-pagina: #F8FAFC;
+      --fondo-sidebar: #F1F5F9;
+      --borde-suave: #CBD5E1;
+      --texto-principal: #1E293B;
+      --texto-secundario: #475569;
+      --verde-ok: #15803D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo-pagina);
+      color: var(--texto-principal);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Barra superior institucional */
+    .topbar {
+      background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%);
+      border-bottom: 4px solid var(--uvaq-amarillo);
+      color: var(--uvaq-blanco);
+      height: 64px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 35, 94, 0.14);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--uvaq-blanco);
+      font-size: 1.35rem;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--uvaq-blanco);
+    }
+
+    .brand-mini img {
+      width: 40px;
+      height: 40px;
+      background: var(--uvaq-blanco);
+      border-radius: 50%;
+      padding: 3px;
+      border: 2px solid var(--uvaq-amarillo);
+      object-fit: contain;
+    }
+
+    .brand-mini span {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .topbar-nav a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--uvaq-amarillo);
+    }
+
+    /* Estructura general */
+    .layout-wrapper {
+      display: flex;
+      flex-grow: 1;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: var(--fondo-sidebar);
+      border-right: 1px solid #E2E8F0;
+      padding: 22px 14px;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+      border-right: none;
+    }
+
+    .sidebar-section {
+      margin-bottom: 22px;
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--uvaq-azul);
+      padding: 8px 10px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      margin-top: 2px;
+    }
+
+    .sidebar-list li a {
+      display: block;
+      padding: 8px 12px 8px 18px;
+      color: var(--texto-secundario);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .sidebar-list li a:hover,
+    .sidebar-list li a.active {
+      background-color: var(--uvaq-azul-suave);
+      color: var(--uvaq-azul);
+      font-weight: 600;
+    }
+
+    /* Contenido principal */
+    .content-area {
+      flex-grow: 1;
+      padding: 32px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .breadcrumb {
+      font-size: 0.92rem;
+      color: var(--texto-secundario);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--uvaq-azul);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .header-bar h1 {
+      font-size: 1.8rem;
+      color: var(--uvaq-azul-oscuro);
+      font-weight: 700;
+    }
+
+    .header-bar p {
+      color: var(--texto-secundario);
+      font-size: 0.93rem;
+      margin-top: 2px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 300px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid var(--borde-suave);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+      background-color: var(--uvaq-blanco);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--uvaq-azul);
+      box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.1);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--texto-secundario);
+    }
+
+    /* Filtros por categoría */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background-color: var(--uvaq-blanco);
+      border: 1px solid var(--borde-suave);
+      color: var(--texto-secundario);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--uvaq-azul);
+      color: var(--uvaq-azul);
+    }
+
+    .filter-btn.active {
+      background-color: var(--uvaq-azul);
+      border-color: var(--uvaq-azul);
+      color: var(--uvaq-blanco);
+    }
+
+    /* Cuadrícula de tarjetas */
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .person-card {
+      background: var(--uvaq-blanco);
+      border: 1px solid #D5E2F2;
+      border-top: 4px solid var(--uvaq-azul);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(0, 56, 147, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .person-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 56, 147, 0.1);
+    }
+
+    .person-card.hidden {
+      display: none;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--uvaq-azul) 0%, var(--uvaq-azul-oscuro) 100%);
+      color: var(--uvaq-blanco);
+      border: 2px solid var(--uvaq-amarillo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .person-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--uvaq-azul-oscuro);
+      line-height: 1.25;
+    }
+
+    .person-role {
+      font-size: 0.86rem;
+      color: var(--texto-secundario);
+      margin-top: 2px;
+    }
+
+    .area-tag {
+      display: inline-block;
+      background-color: var(--uvaq-azul-suave);
+      color: var(--uvaq-azul);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      align-self: flex-start;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--texto-principal);
+      border-top: 1px solid #E2E8F0;
+      padding-top: 12px;
+    }
+
+    .info-item strong {
+      color: var(--texto-secundario);
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn-mail {
+      flex: 1;
+      text-align: center;
+      background-color: var(--uvaq-azul);
+      color: var(--uvaq-blanco);
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-mail:hover {
+      background-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    .btn-copy {
+      background-color: var(--fondo-sidebar);
+      color: var(--texto-principal);
+      border: 1px solid var(--borde-suave);
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--uvaq-azul-suave);
+      border-color: var(--uvaq-azul);
+      color: var(--uvaq-azul);
+    }
+
+    .btn-copy.copied {
+      background-color: #DCFCE7;
+      border-color: #86EFAC;
+      color: var(--verde-ok);
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      color: var(--texto-secundario);
+      background: var(--uvaq-blanco);
+      border: 1px dashed var(--borde-suave);
+      border-radius: 12px;
+      padding: 36px 20px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 64px;
+        bottom: 0;
+        left: 0;
+        z-index: 90;
+        box-shadow: 4px 0 16px rgba(0, 0, 0, 0.1);
+      }
+      .sidebar.collapsed {
+        width: 0;
+      }
+      .content-area {
+        padding: 22px 16px;
+      }
+      .search-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="btnMenu" title="Mostrar/Ocultar menú lateral">☰</button>
+      <a href="index.html" class="brand-mini">
+        <img src="escudo-uvaq.png" alt="Escudo UVAQ">
+        <span>Sistema de Gestión FCyT · UVAQ</span>
+      </a>
+    </div>
+
+    <nav class="topbar-nav">
+      <a href="index.html">Inicio</a>
+    </nav>
+  </header>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Procesos</div>
+        <ul class="sidebar-list">
+          <li><a href="procesos.html">Mapa General</a></li>
+          <li><a href="procesos.html#col-soporte">Soporte (10)</a></li>
+          <li><a href="procesos.html#col-operativo">Operativo (14)</a></li>
+          <li><a href="procesos.html#col-estrategico">Estratégico (10)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Atención y Mejora</div>
+        <ul class="sidebar-list">
+          <li><a href="buzon.html">Buzón de Quejas y Sugerencias</a></li>
+          <li><a href="directorio.html" class="active">Directorio FCyT</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <nav class="breadcrumb">
+        <a href="procesos.html">Sistema de Gestión FCyT</a> &nbsp;/&nbsp; <span>Directorio</span>
+      </nav>
+
+      <div class="header-bar">
+        <div>
+          <h1>Directorio FCyT</h1>
+          <p>Contactos responsables de los procesos del Sistema de Gestión (ISO 21001)</p>
+        </div>
+
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" placeholder="Buscar por nombre, área o proceso...">
+        </div>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="calidad">Gestión de Calidad</button>
+        <button type="button" class="filter-btn" data-filter="direccion">Dirección y Coordinaciones</button>
+        <button type="button" class="filter-btn" data-filter="laboratorios">Laboratorios</button>
+        <button type="button" class="filter-btn" data-filter="administracion">Administración</button>
+      </div>
+
+      <div class="directory-grid" id="directoryGrid">
+        <!-- Ficha temporal de prueba con tus datos -->
+        <article class="person-card" data-category="calidad">
+          <div class="card-head">
+            <div class="avatar">CV</div>
+            <div>
+              <div class="person-name">Christian Jesús Valle Cedillo</div>
+              <div class="person-role">Administrador de Pruebas · Sistema de Gestión FCyT</div>
+            </div>
+          </div>
+
+          <span class="area-tag">Gestión de Calidad</span>
+
+          <div class="info-list">
+            <div class="info-item"><strong>Correo:</strong> cvalle818@uvaq.edu.mx</div>
+            <div class="info-item"><strong>Teléfono:</strong> 443 129 9021</div>
+            <div class="info-item"><strong>Ubicación:</strong> Facultad de Ciencia y Tecnología (Por definir)</div>
+            <div class="info-item"><strong>Horario:</strong> Lunes a viernes · (Por definir)</div>
+            <div class="info-item"><strong>Procesos a cargo:</strong> Buzón de Quejas y Sugerencias, Procesos contables (pruebas)</div>
+          </div>
+
+          <div class="card-actions">
+            <a href="mailto:cvalle818@uvaq.edu.mx?subject=Consulta%20Sistema%20de%20Gesti%C3%B3n%20FCyT" class="btn-mail">Enviar correo</a>
+            <button type="button" class="btn-copy" data-email="cvalle818@uvaq.edu.mx">Copiar correo</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-msg" id="emptyMsg">
+        No se encontraron contactos que coincidan con tu búsqueda o filtro.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const btnMenu = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    btnMenu.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.person-card');
+    const emptyMsg = document.getElementById('emptyMsg');
+
+    let filtroActivo = 'todos';
+
+    function normalizar(txt) {
+      return (txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function aplicarFiltros() {
+      const term = normalizar(searchInput.value);
+      let visibles = 0;
+
+      cards.forEach(card => {
+        const cat = card.dataset.category;
+        const texto = normalizar(card.textContent);
+        const coincideCat = filtroActivo === 'todos' || cat === filtroActivo;
+        const coincideTxt = texto.includes(term);
+
+        if (coincideCat && coincideTxt) {
+          card.classList.remove('hidden');
+          visibles++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      emptyMsg.style.display = visibles === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', aplicarFiltros);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filtroActivo = btn.dataset.filter;
+        aplicarFiltros();
+      });
+    });
+
+    // Copiar correo al portapapeles
+    document.querySelectorAll('.btn-copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+          const original = btn.textContent;
+          btn.textContent = '¡Copiado!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 1800);
+        } catch (err) {
+          alert('Correo: ' + email);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
