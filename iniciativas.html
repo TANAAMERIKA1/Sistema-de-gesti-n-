@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciativas de la Comunidad - Sistema de Gestión FCyT | UVAQ</title>
+  <style>
+    :root {
+      --uvaq-azul: #003893;
+      --uvaq-azul-oscuro: #00235e;
+      --uvaq-azul-suave: #EBF1FA;
+      --uvaq-amarillo: #F5B800;
+      --uvaq-blanco: #FFFFFF;
+      --fondo-pagina: #F8FAFC;
+      --fondo-sidebar: #F1F5F9;
+      --borde-suave: #CBD5E1;
+      --texto-principal: #1E293B;
+      --texto-secundario: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--fondo-pagina); color: var(--texto-principal); display: flex; flex-direction: column; min-height: 100vh; }
+    .topbar { background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%); border-bottom: 4px solid var(--uvaq-amarillo); color: var(--uvaq-blanco); height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .menu-toggle { background: none; border: none; color: #fff; font-size: 1.35rem; cursor: pointer; padding: 6px 10px; border-radius: 6px; }
+    .brand-mini { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .brand-mini img { width: 40px; height: 40px; background: #fff; border-radius: 50%; padding: 3px; border: 2px solid var(--uvaq-amarillo); object-fit: contain; }
+    .brand-mini span { font-weight: 700; font-size: 1.05rem; }
+    .topbar-nav a { color: rgba(255,255,255,0.92); text-decoration: none; font-weight: 500; }
+    .layout-wrapper { display: flex; flex-grow: 1; }
+    .sidebar { width: 250px; background: var(--fondo-sidebar); border-right: 1px solid #E2E8F0; padding: 22px 14px; flex-shrink: 0; transition: all 0.25s; }
+    .sidebar.collapsed { width: 0; padding: 0; overflow: hidden; border-right: none; }
+    .sidebar-section { margin-bottom: 22px; }
+    .sidebar-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--uvaq-azul); padding: 8px 10px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li a { display: block; padding: 8px 12px 8px 18px; color: var(--texto-secundario); text-decoration: none; font-size: 0.88rem; border-radius: 6px; }
+    .sidebar-list li a:hover, .sidebar-list li a.active { background: var(--uvaq-azul-suave); color: var(--uvaq-azul); font-weight: 600; }
+    .content-area { flex-grow: 1; padding: 32px 40px; max-width: 1120px; margin: 0 auto; width: 100%; }
+    .header-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .header-bar h1 { font-size: 1.8rem; color: var(--uvaq-azul-oscuro); }
+    .header-bar p { color: var(--texto-secundario); font-size: 0.93rem; }
+    .btn-primary { background: var(--uvaq-azul); color: #fff; text-decoration: none; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .btn-primary:hover { background: var(--uvaq-amarillo); color: var(--uvaq-azul-oscuro); }
+    .ini-card { background: #fff; border: 1px solid #D5E2F2; border-left: 5px solid var(--uvaq-azul); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(0,56,147,0.05); }
+    .ini-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+    .ini-title { font-size: 1.2rem; color: var(--uvaq-azul-oscuro); font-weight: 700; }
+    .ini-meta { font-size: 0.84rem; color: var(--texto-secundario); margin-top: 4px; }
+    .phase-badge { background: #FEF3C7; color: #92400E; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 14px; }
+    .ini-desc { font-size: 0.94rem; line-height: 1.55; margin-bottom: 12px; }
+    .ini-funds { background: var(--uvaq-azul-suave); padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 14px; }
+    .ini-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid #E2E8F0; }
+    .vote-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .input-sm { padding: 8px 11px; border: 1px solid var(--borde-suave); border-radius: 7px; font-size: 0.86rem; outline: none; }
+    .vote-count { font-weight: 800; color: var(--uvaq-azul); font-size: 1rem; padding: 4px 10px; background: var(--uvaq-azul-suave); border-radius: 8px; }
+    .comments-wrap { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #CBD5E1; }
+    .comment-item { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 9px 12px; font-size: 0.86rem; margin-bottom: 8px; }
+    .comment-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .status-msg { font-size: 0.85rem; margin-top: 8px; color: #166534; font-weight: 600; }
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; top: 64px; bottom: 0; left: 0; z-index: 90; }
+      .sidebar.collapsed { width: 0; }
+      .content-area { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="btnMenu">☰</button>
+      <a href="index.html" class="brand-mini">
+        <img src="escudo-uvaq.png" alt="Escudo UVAQ">
+        <span>Sistema de Gestión FCyT · UVAQ</span>
+      </a>
+    </div>
+    <nav class="topbar-nav"><a href="index.html">Inicio</a></nav>
+  </header>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Procesos</div>
+        <ul class="sidebar-list">
+          <li><a href="procesos.html">Mapa General</a></li>
+          <li><a href="procesos.html#col-soporte">Soporte (10)</a></li>
+          <li><a href="procesos.html#col-operativo">Operativo (14)</a></li>
+          <li><a href="procesos.html#col-estrategico">Estratégico (10)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Atención y Mejora</div>
+        <ul class="sidebar-list">
+          <li><a href="buzon.html">Buzón de Quejas y Sugerencias</a></li>
+          <li><a href="directorio.html">Directorio FCyT</a></li>
+          <li><a href="iniciativas.html" class="active">Iniciativas Públicas</a></li>
+          <li><a href="indicadores.html">Indicadores de Mejora</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div class="header-bar">
+        <div>
+          <h1>Iniciativas de la Comunidad FCyT</h1>
+          <p>Propuestas revisadas y aprobadas por la facultad para recibir apoyo y retroalimentación</p>
+        </div>
+        <a href="buzon-inicio.html" class="btn-primary">Proponer una sugerencia</a>
+      </div>
+
+      <div id="listaIniciativas">Cargando iniciativas aprobadas...</div>
+    </main>
+  </div>
+
+  <script>
+    const URL_GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxSkAa_xfEO6ttk7bgLnoXeIWAC-eshQ2VjJpx1a5uWv5bFTa6KyRrPncgTVLnV_3IszA/exec';
+    document.getElementById('btnMenu').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('collapsed'));
+
+    async function cargarIniciativas() {
+      const contenedor = document.getElementById('listaIniciativas');
+      try {
+        const res = await fetch(`${URL_GOOGLE_SCRIPT}?vista=iniciativas`);
+        const data = await res.json();
+        if (!data.iniciativas || data.iniciativas.length === 0) {
+          contenedor.innerHTML = '<div class="ini-card">Aún no hay iniciativas publicadas. Las propuestas se muestran aquí tras su aprobación institucional.</div>';
+          return;
+        }
+        contenedor.innerHTML = data.iniciativas.map(ini => `
+          <article class="ini-card">
+            <div class="ini-top">
+              <div>
+                <div class="ini-title">${ini.titulo}</div>
+                <div class="ini-meta">${ini.programa} · Propuesta por: ${ini.autor} · ${ini.fecha}</div>
+              </div>
+              <span class="phase-badge">${ini.fase}</span>
+            </div>
+            <p class="ini-desc">${ini.descripcion}</p>
+            ${ini.ideaFondos ? `<div class="ini-funds"><strong>Idea de financiamiento / impacto:</strong> ${ini.ideaFondos}</div>` : ''}
+            <div class="ini-actions">
+              <span class="vote-count" id="votos-${ini.id}">👍 ${ini.votos}</span>
+              <div class="vote-box">
+                <input type="email" id="correo-${ini.id}" class="input-sm" placeholder="tu.correo@uvaq.edu.mx">
+                <button type="button" class="btn-primary" onclick="votar('${ini.id}')">Apoyar</button>
+              </div>
+            </div>
+            <div class="status-msg" id="msg-${ini.id}"></div>
+            <div class="comments-wrap">
+              <strong>Comentarios aprobados (${ini.comentarios.length})</strong>
+              <div style="margin-top:8px;">
+                ${ini.comentarios.map(c => `<div class="comment-item"><strong>${c.autor}</strong> (${c.fecha}): ${c.texto}</div>`).join('') || '<div class="ini-meta">Sin comentarios aún.</div>'}
+              </div>
+              <div class="comment-form">
+                <input type="text" id="autor-com-${ini.id}" class="input-sm" placeholder="Tu nombre o carrera">
+                <input type="text" id="txt-com-${ini.id}" class="input-sm" style="flex:1;min-width:200px;" placeholder="Escribe tu retroalimentación (sujeta a moderación)...">
+                <button type="button" class="btn-primary" onclick="comentar('${ini.id}')">Comentar</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      } catch (err) {
+        contenedor.innerHTML = '<div class="ini-card">No fue posible cargar las iniciativas en este momento.</div>';
+      }
+    }
+
+    async function votar(id) {
+      const correo = document.getElementById(`correo-${id}`).value.trim();
+      const msg = document.getElementById(`msg-${id}`);
+      const res = await fetch(URL_GOOGLE_SCRIPT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ accion: 'votar_iniciativa', idIniciativa: id, correo: correo })
+      });
+      const data = await res.json();
+      msg.textContent = data.mensaje || '';
+      if (data.status === 'ok') {
+        document.getElementById(`votos-${id}`).textContent = `👍 ${data.votos}`;
+      }
+    }
+
+    async function comentar(id) {
+      const autor = document.getElementById(`autor-com-${id}`).value.trim() || 'Comunidad FCyT';
+      const texto = document.getElementById(`txt-com-${id}`).value.trim();
+      const msg = document.getElementById(`msg-${id}`);
+      if (!texto) return;
+      const res = await fetch(URL_GOOGLE_SCRIPT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ accion: 'comentar_iniciativa', idIniciativa: id, autor: autor, comentario: texto })
+      });
+      const data = await res.json();
+      msg.textContent = data.mensaje || '';
+      if (data.status === 'ok') document.getElementById(`txt-com-${id}`).value = '';
+    }
+
+    cargarIniciativas();
+  </script>
+</body>
+</html>
