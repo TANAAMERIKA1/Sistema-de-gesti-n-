@@ -185,7 +185,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .header-bar h1 {
@@ -229,6 +229,24 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--texto-secundario);
+    }
+
+    /* Banner automático de versiones */
+    .aviso-versiones {
+      display: none;
+      background-color: var(--uvaq-azul-suave);
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid var(--uvaq-amarillo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.89rem;
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    .aviso-versiones ul {
+      margin: 6px 0 0 18px;
+      line-height: 1.55;
     }
 
     /* Cuadrícula de 3 columnas paralelas */
@@ -343,7 +361,6 @@
       color: var(--uvaq-azul-oscuro);
     }
 
-    /* Indicador sutil de tipo de enlace (PDF único vs Carpeta/Múltiples vs Restringido) */
     .doc-badge {
       font-size: 0.7rem;
       font-weight: 600;
@@ -550,7 +567,6 @@
 </head>
 <body>
 
-  <!-- Barra superior -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-toggle" id="btnMenu" title="Mostrar/Ocultar menú lateral">☰</button>
@@ -565,10 +581,7 @@
     </nav>
   </header>
 
-  <!-- Estructura principal -->
   <div class="layout-wrapper">
-    
-    <!-- Menú lateral -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-section">
         <div class="sidebar-title">Procesos</div>
@@ -584,11 +597,13 @@
         <div class="sidebar-title">Atención y Mejora</div>
         <ul class="sidebar-list">
           <li><a href="buzon.html">Buzón de Quejas y Sugerencias</a></li>
+          <li><a href="directorio.html">Directorio FCyT</a></li>
+          <li><a href="iniciativas.html">Iniciativas Públicas</a></li>
+          <li><a href="indicadores.html">Indicadores de Mejora</a></li>
         </ul>
       </div>
     </aside>
 
-    <!-- Área de contenido -->
     <main class="content-area">
       <div class="header-bar">
         <div>
@@ -602,7 +617,12 @@
         </div>
       </div>
 
-      <!-- 3 Columnas -->
+      <!-- Aviso automático de últimas versiones desde Google Sheets -->
+      <section id="avisoVersiones" class="aviso-versiones">
+        <strong>Últimas actualizaciones documentales:</strong>
+        <ul id="listaVersiones"></ul>
+      </section>
+
       <div class="pillars-grid">
 
         <!-- COLUMNA 1: SOPORTE -->
@@ -691,7 +711,6 @@
       <div class="modal-body">
         <div class="modal-process-name" id="modalProcesoNombre">Procesos contables</div>
 
-        <!-- Paso 1: Solicitar código -->
         <div id="otpPaso1">
           <p class="modal-desc">
             Este documento es de uso interno. Ingresa tu correo institucional <strong>@uvaq.edu.mx</strong> para enviarte un código de verificación de un solo uso.
@@ -700,7 +719,6 @@
           <button type="button" class="modal-btn" id="btnEnviarCodigo">Enviar código de verificación</button>
         </div>
 
-        <!-- Paso 2: Ingresar código -->
         <div id="otpPaso2" style="display: none;">
           <p class="modal-desc">
             Ingresa el código de 6 dígitos que enviamos a <strong id="correoMostrado"></strong> (vigente por 10 minutos).
@@ -741,6 +759,19 @@
         }
       });
     });
+
+    // Aviso automático de últimas versiones desde Google Sheets
+    fetch(`${URL_GOOGLE_SCRIPT}?vista=versiones`)
+      .then(r => r.json())
+      .then(d => {
+        if (d.status === 'ok' && d.versiones && d.versiones.length > 0) {
+          document.getElementById('listaVersiones').innerHTML = d.versiones
+            .map(v => `<li><strong>${v.codigo}</strong> ${v.documento} (${v.version} · ${v.fecha})${v.cambio ? ' — ' + v.cambio : ''}</li>`)
+            .join('');
+          document.getElementById('avisoVersiones').style.display = 'block';
+        }
+      })
+      .catch(() => {});
 
     // Lógica del modal OTP
     const otpModal = document.getElementById('otpModal');
