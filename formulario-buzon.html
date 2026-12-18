@@ -33,16 +33,16 @@
       min-height: 100vh;
     }
 
-    /* Barra superior */
     .topbar {
       background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%);
       border-bottom: 4px solid var(--uvaq-amarillo);
       color: var(--uvaq-blanco);
-      height: 64px;
-      padding: 0 28px;
+      min-height: 64px;
+      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       box-shadow: 0 2px 8px rgba(0, 35, 94, 0.14);
     }
 
@@ -62,28 +62,29 @@
       padding: 3px;
       border: 2px solid var(--uvaq-amarillo);
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand-mini span {
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
     .topbar-nav a {
       color: rgba(255, 255, 255, 0.92);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .topbar-nav a:hover {
       color: var(--uvaq-amarillo);
     }
 
-    /* Contenedor central */
     .main-wrapper {
       flex-grow: 1;
-      padding: 34px 20px 50px 20px;
+      padding: 28px 16px 48px 16px;
       display: flex;
       justify-content: center;
     }
@@ -101,17 +102,17 @@
     .card-top-banner {
       background-color: #F1F5F9;
       border-bottom: 2px solid var(--uvaq-amarillo);
-      padding: 16px 24px;
+      padding: 15px 18px;
       text-align: center;
       font-weight: 700;
-      font-size: 1.08rem;
-      letter-spacing: 0.8px;
+      font-size: 1.04rem;
+      letter-spacing: 0.6px;
       color: var(--uvaq-azul-oscuro);
       text-transform: uppercase;
     }
 
     .card-body {
-      padding: 32px 40px 40px 40px;
+      padding: 30px 38px 38px 38px;
     }
 
     .header-meta {
@@ -151,7 +152,7 @@
     .profile-switcher select {
       border: 1px solid var(--borde-suave);
       border-radius: 6px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       font-size: 0.9rem;
       font-weight: 600;
       color: var(--uvaq-azul-oscuro);
@@ -170,14 +171,13 @@
       font-size: 0.91rem;
       color: var(--texto-secundario);
       line-height: 1.55;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       background-color: #F8FAFC;
       padding: 12px 16px;
       border-radius: 8px;
       border-left: 3px solid var(--uvaq-amarillo);
     }
 
-    /* Secciones internas del formulario */
     .section-divider {
       font-size: 0.85rem;
       font-weight: 700;
@@ -216,6 +216,11 @@
       margin-left: 2px;
     }
 
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--texto-secundario);
+    }
+
     .form-control {
       width: 100%;
       padding: 10px 14px;
@@ -233,7 +238,6 @@
       box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.1);
     }
 
-    /* Selector visual del tipo de manifestación */
     .type-pills {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -264,7 +268,6 @@
       box-shadow: 0 3px 10px rgba(0, 56, 147, 0.2);
     }
 
-    /* Guía de ayuda para redactar */
     .writing-tips {
       background-color: var(--uvaq-azul-suave);
       border-radius: 8px;
@@ -285,7 +288,7 @@
     }
 
     textarea.form-control {
-      min-height: 150px;
+      min-height: 145px;
       resize: vertical;
       line-height: 1.5;
     }
@@ -296,10 +299,10 @@
       color: var(--texto-secundario);
     }
 
-    /* Botones */
     .actions-row {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
       margin-top: 26px;
     }
@@ -334,6 +337,7 @@
       border-radius: 7px;
       font-size: 0.96rem;
       font-weight: 600;
+      text-align: center;
       transition: background 0.2s;
     }
 
@@ -341,11 +345,10 @@
       background-color: #475569;
     }
 
-    /* Pantalla de confirmación con Folio */
     .success-panel {
       display: none;
       text-align: center;
-      padding: 36px 24px;
+      padding: 36px 22px;
     }
 
     .folio-badge {
@@ -366,11 +369,12 @@
       background-color: #F8FAFC;
       border: 1px solid #E2E8F0;
       border-radius: 10px;
-      padding: 20px 24px;
+      padding: 20px 22px;
       max-width: 640px;
       margin: 18px auto 26px auto;
       font-size: 0.92rem;
       line-height: 1.6;
+      word-break: break-word;
     }
 
     .hidden-section {
@@ -378,14 +382,32 @@
     }
 
     @media (max-width: 720px) {
+      .topbar {
+        padding: 10px 16px;
+      }
+      .brand-mini span {
+        font-size: 0.92rem;
+      }
       .card-body {
-        padding: 24px 18px;
+        padding: 22px 16px 28px 16px;
+      }
+      .header-meta {
+        justify-content: center;
+        text-align: center;
+      }
+      .profile-switcher {
+        width: 100%;
+        justify-content: space-between;
       }
       .form-grid {
         grid-template-columns: 1fr;
       }
       .type-pills {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .actions-row .btn-submit,
+      .actions-row .btn-back {
+        width: 100%;
       }
     }
   </style>
@@ -427,7 +449,6 @@
         </p>
 
         <form id="buzonForm">
-          <!-- DATOS GENERALES -->
           <div class="section-divider">1. Datos de identificación y contacto</div>
           <div class="form-grid">
             <div class="form-group full-width">
@@ -446,7 +467,6 @@
             </div>
           </div>
 
-          <!-- CAMPOS ESPECÍFICOS: ESTUDIANTE -->
           <div id="camposEstudiante">
             <div class="section-divider">2. Datos académicos del estudiante</div>
             <div class="form-grid">
@@ -472,21 +492,17 @@
               </div>
 
               <div class="form-group full-width">
-                <label for="programa">Licenciatura o Posgrado (FCyT) <span class="req">*</span></label>
+                <label for="programa">Licenciatura / Ingeniería (FCyT) <span class="req">*</span></label>
                 <select id="programa" class="form-control">
                   <option value="" selected disabled>Seleccione su programa académico</option>
-                  <option value="Ingeniería en Sistemas Computacionales">Ingeniería en Sistemas Computacionales</option>
-                  <option value="Ingeniería Industrial y de Sistemas">Ingeniería Industrial y de Sistemas</option>
+                  <option value="Ingeniería en Sistemas y Seguridad Informática">Ingeniería en Sistemas y Seguridad Informática</option>
+                  <option value="Ingeniería Industrial en Calidad y Productividad">Ingeniería Industrial en Calidad y Productividad</option>
                   <option value="Ingeniería Mecatrónica">Ingeniería Mecatrónica</option>
-                  <option value="Ingeniería Civil">Ingeniería Civil</option>
-                  <option value="Arquitectura">Arquitectura</option>
-                  <option value="Otro programa de la FCyT">Otro programa de la FCyT</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <!-- CAMPOS ESPECÍFICOS: DOCENTE -->
           <div id="camposDocente" class="hidden-section">
             <div class="section-divider">2. Datos del docente</div>
             <div class="form-grid">
@@ -501,7 +517,6 @@
             </div>
           </div>
 
-          <!-- CAMPOS ESPECÍFICOS: OTRO -->
           <div id="camposOtro" class="hidden-section">
             <div class="section-divider">2. Relación con la Facultad</div>
             <div class="form-grid">
@@ -518,7 +533,6 @@
             </div>
           </div>
 
-          <!-- DETALLE Y DESARROLLO DE LA QUEJA / SUGERENCIA -->
           <div class="section-divider">3. Desarrollo y atención de su solicitud</div>
           <div class="form-grid">
             <div class="form-group full-width">
@@ -559,6 +573,7 @@
             <div class="form-group">
               <label for="fechaHechos">Fecha aproximada del suceso</label>
               <input type="date" id="fechaHechos" class="form-control">
+              <span class="field-hint">Solo fechas dentro del último año y hasta el día de hoy.</span>
             </div>
 
             <div class="form-group full-width">
@@ -583,9 +598,8 @@
         </form>
       </div>
 
-      <!-- PANEL DE CONFIRMACIÓN TRAS ENVIAR -->
       <div class="success-panel" id="successPanel">
-        <h2 style="color: var(--verde-ok); font-size: 1.55rem; margin-bottom: 8px;">¡Registro recibido correctamente!</h2>
+        <h2 style="color: var(--verde-ok); font-size: 1.5rem; margin-bottom: 8px;">¡Registro recibido correctamente!</h2>
         <p style="color: var(--texto-secundario);">Conserva tu folio institucional para dar seguimiento a la atención de tu solicitud:</p>
         
         <div class="folio-badge" id="folioGenerado">FCYT-2026-0000</div>
@@ -604,6 +618,16 @@
   <script>
     const URL_GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxSkAa_xfEO6ttk7bgLnoXeIWAC-eshQ2VjJpx1a5uWv5bFTa6KyRrPncgTVLnV_3IszA/exec';
 
+    // Validación de fecha coherente: mínimo hace 1 año, máximo hoy
+    const fechaInput = document.getElementById('fechaHechos');
+    const hoy = new Date();
+    const hoyISO = hoy.toISOString().split('T')[0];
+    const haceUnAnio = new Date();
+    haceUnAnio.setFullYear(hoy.getFullYear() - 1);
+    const minISO = haceUnAnio.toISOString().split('T')[0];
+    fechaInput.max = hoyISO;
+    fechaInput.min = minISO;
+
     const params = new URLSearchParams(window.location.search);
     const perfilInicial = params.get('usuario') || 'estudiante';
 
@@ -612,7 +636,6 @@
     const camposDocente = document.getElementById('camposDocente');
     const camposOtro = document.getElementById('camposOtro');
 
-    // Campos obligatorios dinámicos según perfil
     const reqEstudiante = ['matricula', 'semestre', 'programa'];
     const reqDocente = ['academia'];
     const reqOtro = ['relacion'];
@@ -640,32 +663,30 @@
       }
     }
 
-    // Inicializar según parámetro de la URL
     actualizarPerfil(['estudiante', 'docente', 'otro'].includes(perfilInicial) ? perfilInicial : 'estudiante');
+    perfilSelect.addEventListener('change', (e) => actualizarPerfil(e.target.value));
 
-    // Permitir cambiar de perfil desde el mismo formulario
-    perfilSelect.addEventListener('change', (e) => {
-      actualizarPerfil(e.target.value);
-    });
-
-    // Validación numérica estricta en teléfono y matrícula
     ['telefono', 'matricula'].forEach(id => {
       document.getElementById(id).addEventListener('input', function() {
         this.value = this.value.replace(/[^0-9]/g, '');
       });
     });
 
-    // Contador de caracteres
     const descripcion = document.getElementById('descripcion');
     const charCount = document.getElementById('charCount');
     descripcion.addEventListener('input', () => {
       charCount.textContent = descripcion.value.length;
     });
 
-    // Envío a Google Sheets y generación de comprobante con folio
     const form = document.getElementById('buzonForm');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      if (fechaInput.value && (fechaInput.value > hoyISO || fechaInput.value < minISO)) {
+        alert('Por favor, selecciona una fecha del suceso válida (dentro del último año y no posterior a hoy).');
+        fechaInput.focus();
+        return;
+      }
 
       const btnSubmit = form.querySelector('.btn-submit');
       btnSubmit.disabled = true;
@@ -703,7 +724,7 @@
         telefono: document.getElementById('telefono').value,
         datosExtra: datosExtraTexto,
         area: document.getElementById('areaAtencion').value,
-        fechaHechos: document.getElementById('fechaHechos').value,
+        fechaHechos: fechaInput.value,
         descripcion: descripcion.value
       };
 

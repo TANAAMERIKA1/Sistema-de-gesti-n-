@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio Buzón - Sistema de Gestión FCyT | UVAQ</title>
+  <title>Buzón de Quejas y Sugerencias - Sistema de Gestión FCyT | UVAQ</title>
   <style>
     :root {
       --uvaq-azul: #003893;
@@ -12,6 +12,7 @@
       --uvaq-amarillo: #F5B800;
       --uvaq-blanco: #FFFFFF;
       --fondo-pagina: #F8FAFC;
+      --fondo-sidebar: #F1F5F9;
       --borde-suave: #CBD5E1;
       --texto-principal: #1E293B;
       --texto-secundario: #475569;
@@ -41,7 +42,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
       box-shadow: 0 2px 8px rgba(0, 35, 94, 0.14);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--uvaq-blanco);
+      font-size: 1.35rem;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.12);
     }
 
     .brand-mini {
@@ -78,149 +102,253 @@
       color: var(--uvaq-amarillo);
     }
 
-    .main-wrapper {
-      flex-grow: 1;
-      padding: 36px 20px;
+    .layout-wrapper {
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-grow: 1;
     }
 
-    .form-welcome-card {
-      background: var(--uvaq-blanco);
-      border: 1px solid #D5E2F2;
-      border-radius: 12px;
-      max-width: 880px;
-      width: 100%;
+    .sidebar {
+      width: 250px;
+      background-color: var(--fondo-sidebar);
+      border-right: 1px solid #E2E8F0;
+      padding: 22px 14px;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
       overflow: hidden;
-      box-shadow: 0 8px 26px rgba(0, 56, 147, 0.07);
+      border-right: none;
     }
 
-    .card-top-banner {
-      background-color: #F1F5F9;
-      border-bottom: 2px solid var(--uvaq-amarillo);
-      padding: 15px 24px;
-      text-align: center;
+    .sidebar-section {
+      margin-bottom: 22px;
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 1px;
-      color: var(--uvaq-azul-oscuro);
       text-transform: uppercase;
-    }
-
-    .card-body {
-      padding: 38px 46px 48px 46px;
-    }
-
-    .logo-header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .logo-header img {
-      max-width: 340px;
-      width: 100%;
-      height: auto;
-      mix-blend-mode: multiply;
-    }
-
-    .welcome-heading {
-      font-size: 1.35rem;
-      font-weight: 700;
+      letter-spacing: 0.5px;
       color: var(--uvaq-azul);
+      padding: 8px 10px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+    }
+
+    .sidebar-list li a {
+      display: block;
+      padding: 8px 12px 8px 18px;
+      color: var(--texto-secundario);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .sidebar-list li a:hover,
+    .sidebar-list li a.active {
+      background-color: var(--uvaq-azul-suave);
+      color: var(--uvaq-azul);
+      font-weight: 600;
+    }
+
+    .content-area {
+      flex-grow: 1;
+      padding: 36px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .breadcrumb {
+      font-size: 0.92rem;
+      color: var(--texto-secundario);
       margin-bottom: 10px;
     }
 
-    .welcome-text {
-      font-size: 0.98rem;
+    .breadcrumb a {
+      color: var(--uvaq-azul);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .page-title {
+      font-size: 1.85rem;
       color: var(--texto-principal);
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
-
-    .highlight-box {
-      background-color: var(--uvaq-azul-suave);
-      border-left: 4px solid var(--uvaq-azul);
-      padding: 16px 20px;
-      border-radius: 8px;
-      margin-bottom: 30px;
-      text-align: center;
-    }
-
-    .highlight-box p {
-      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--uvaq-azul-oscuro);
+      margin-bottom: 32px;
     }
 
-    .instruction-text {
+    .portal-box {
+      background: var(--uvaq-blanco);
+      border: 1px solid #D5E2F2;
+      border-top: 5px solid var(--uvaq-amarillo);
+      border-radius: 14px;
+      padding: 48px 36px;
       text-align: center;
-      font-size: 0.96rem;
-      color: var(--texto-secundario);
-      margin-bottom: 20px;
+      max-width: 680px;
+      margin: 0 auto 28px auto;
+      box-shadow: 0 8px 24px rgba(0, 56, 147, 0.06);
     }
 
-    .selector-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
+    .logo-fcyt2 {
+      max-width: 420px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 32px auto;
+      display: block;
+      mix-blend-mode: multiply;
     }
 
-    .selector-row label {
+    .btn-formularios {
+      display: inline-block;
+      background-color: var(--uvaq-azul);
+      color: var(--uvaq-blanco);
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-size: 1.02rem;
       font-weight: 600;
-      font-size: 0.98rem;
-      color: var(--texto-principal);
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 12px rgba(0, 56, 147, 0.22);
+      transition: all 0.22s ease;
     }
 
-    .user-select {
-      padding: 11px 16px;
-      min-width: 220px;
-      font-size: 0.96rem;
-      color: var(--texto-principal);
-      background-color: var(--uvaq-blanco);
+    .btn-formularios:hover {
+      background-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+      transform: translateY(-2px);
+    }
+
+    /* Tarjeta de consulta de folio */
+    .lookup-box {
+      background: var(--uvaq-blanco);
+      border: 1px solid #D5E2F2;
+      border-left: 5px solid var(--uvaq-azul);
+      border-radius: 14px;
+      padding: 28px 32px;
+      max-width: 680px;
+      margin: 0 auto;
+      box-shadow: 0 6px 18px rgba(0, 56, 147, 0.05);
+    }
+
+    .lookup-box h2 {
+      font-size: 1.2rem;
+      color: var(--uvaq-azul-oscuro);
+      margin-bottom: 6px;
+    }
+
+    .lookup-box p {
+      font-size: 0.9rem;
+      color: var(--texto-secundario);
+      margin-bottom: 18px;
+    }
+
+    .lookup-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lookup-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
       border: 1px solid var(--borde-suave);
       border-radius: 8px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
       outline: none;
-      cursor: pointer;
     }
 
-    .user-select:focus {
+    .lookup-input:focus {
       border-color: var(--uvaq-azul);
-      box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.12);
+      box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.1);
     }
 
-    .btn-cuestionario {
+    .btn-consultar {
       background-color: var(--uvaq-azul);
       color: var(--uvaq-blanco);
       border: none;
-      padding: 12px 26px;
+      padding: 11px 24px;
       border-radius: 8px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.2s;
     }
 
-    .btn-cuestionario:hover {
+    .btn-consultar:hover:not(:disabled) {
       background-color: var(--uvaq-amarillo);
       color: var(--uvaq-azul-oscuro);
     }
 
-    .error-msg {
-      text-align: center;
-      color: #DC2626;
-      font-size: 0.88rem;
-      margin-top: 12px;
+    .btn-consultar:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .lookup-result {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.6;
       display: none;
     }
 
-    @media (max-width: 600px) {
-      .card-body {
-        padding: 26px 20px 34px 20px;
+    .result-ok {
+      background-color: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      color: #166534;
+    }
+
+    .result-error {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+
+    .status-pill {
+      display: inline-block;
+      background-color: var(--uvaq-azul);
+      color: var(--uvaq-blanco);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 64px;
+        bottom: 0;
+        left: 0;
+        z-index: 90;
       }
-      .user-select, .btn-cuestionario {
+      .sidebar.collapsed {
+        width: 0;
+      }
+      .content-area {
+        padding: 24px 16px;
+      }
+      .page-title {
+        font-size: 1.45rem;
+      }
+      .portal-box, .lookup-box {
+        padding: 26px 20px;
+      }
+      .btn-consultar {
         width: 100%;
       }
     }
@@ -229,70 +357,111 @@
 <body>
 
   <header class="topbar">
-    <a href="index.html" class="brand-mini">
-      <img src="escudo-uvaq.png" alt="Escudo UVAQ">
-      <span>Sistema de Gestión FCyT · UVAQ</span>
-    </a>
+    <div class="topbar-left">
+      <button class="menu-toggle" id="btnMenu" title="Mostrar/Ocultar menú">☰</button>
+      <a href="index.html" class="brand-mini">
+        <img src="escudo-uvaq.png" alt="Escudo UVAQ">
+        <span>Sistema de Gestión FCyT · UVAQ</span>
+      </a>
+    </div>
 
     <nav class="topbar-nav">
-      <a href="buzon.html">← Regresar</a>
+      <a href="index.html">Inicio</a>
     </nav>
   </header>
 
-  <main class="main-wrapper">
-    <div class="form-welcome-card">
-      <div class="card-top-banner">INICIO</div>
-
-      <div class="card-body">
-        <div class="logo-header">
-          <img src="LOGO-FCYT.png" alt="UVAQ Facultad de Ciencia y Tecnología">
-        </div>
-
-        <h2 class="welcome-heading">¡Bienvenido!</h2>
-        <p class="welcome-text">
-          En este espacio la Facultad de Ciencia y Tecnología de la Universidad Vasco de Quiroga se complace en conocer tus quejas, sugerencias, felicitaciones y apelaciones para mejorar la calidad de las instalaciones, los procesos académicos y el trato a nuestra comunidad.
-        </p>
-
-        <div class="highlight-box">
-          <p>¡Nos interesa saber tu opinión!</p>
-        </div>
-
-        <p class="instruction-text">
-          Seleccione, por favor, el tipo de usuario que le corresponde para redactar su registro.
-        </p>
-
-        <div class="selector-row">
-          <label for="tipoUsuario">Usuario:</label>
-          <select id="tipoUsuario" class="user-select">
-            <option value="" selected disabled>Eres...</option>
-            <option value="estudiante">Estudiante</option>
-            <option value="docente">Docente</option>
-            <option value="otro">Otro</option>
-          </select>
-          <button type="button" id="btnContinuar" class="btn-cuestionario">Ir al cuestionario</button>
-        </div>
-
-        <p class="error-msg" id="errorMsg">Por favor, selecciona un tipo de usuario antes de continuar.</p>
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Procesos</div>
+        <ul class="sidebar-list">
+          <li><a href="procesos.html">Mapa General</a></li>
+          <li><a href="procesos.html#col-soporte">Soporte (10)</a></li>
+          <li><a href="procesos.html#col-operativo">Operativo (14)</a></li>
+          <li><a href="procesos.html#col-estrategico">Estratégico (10)</a></li>
+        </ul>
       </div>
-    </div>
-  </main>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Atención y Mejora</div>
+        <ul class="sidebar-list">
+          <li><a href="buzon.html" class="active">Buzón de Quejas y Sugerencias</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <nav class="breadcrumb">
+        <a href="procesos.html">Sistema de Gestión FCyT</a> &nbsp;/&nbsp; <span>Buzón de Quejas y Sugerencias</span>
+      </nav>
+
+      <h1 class="page-title">Buzón de quejas, sugerencias, felicitaciones y apelaciones</h1>
+
+      <div class="portal-box">
+        <img src="LOGO-FCYT2.png" alt="UVAQ Facultad de Ciencia y Tecnología" class="logo-fcyt2">
+        <a href="buzon-inicio.html" class="btn-formularios">Ir a los formularios</a>
+      </div>
+
+      <section class="lookup-box">
+        <h2>Consultar mi folio</h2>
+        <p>Ingresa tu folio institucional (por ejemplo, <strong>FCYT-2026-3537</strong>) para revisar el estatus actual de tu solicitud.</p>
+
+        <form id="lookupForm" class="lookup-row">
+          <input type="text" id="folioInput" class="lookup-input" placeholder="FCYT-2026-XXXX" required>
+          <button type="submit" id="btnConsultar" class="btn-consultar">Consultar estatus</button>
+        </form>
+
+        <div id="lookupResult" class="lookup-result"></div>
+      </section>
+    </main>
+  </div>
 
   <script>
-    const btnContinuar = document.getElementById('btnContinuar');
-    const selectUsuario = document.getElementById('tipoUsuario');
-    const errorMsg = document.getElementById('errorMsg');
+    const URL_GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxSkAa_xfEO6ttk7bgLnoXeIWAC-eshQ2VjJpx1a5uWv5bFTa6KyRrPncgTVLnV_3IszA/exec';
 
-    selectUsuario.addEventListener('change', () => {
-      errorMsg.style.display = 'none';
+    document.getElementById('btnMenu').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('collapsed');
     });
 
-    btnContinuar.addEventListener('click', () => {
-      const perfil = selectUsuario.value;
-      if (!perfil) {
-        errorMsg.style.display = 'block';
-        return;
+    const lookupForm = document.getElementById('lookupForm');
+    const folioInput = document.getElementById('folioInput');
+    const btnConsultar = document.getElementById('btnConsultar');
+    const lookupResult = document.getElementById('lookupResult');
+
+    lookupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const folio = folioInput.value.trim().toUpperCase();
+      if (!folio) return;
+
+      btnConsultar.disabled = true;
+      btnConsultar.textContent = 'Buscando...';
+      lookupResult.style.display = 'none';
+      lookupResult.className = 'lookup-result';
+
+      try {
+        const res = await fetch(`${URL_GOOGLE_SCRIPT}?folio=${encodeURIComponent(folio)}`);
+        const data = await res.json();
+
+        if (data.status === 'ok') {
+          lookupResult.classList.add('result-ok');
+          lookupResult.innerHTML = `
+            <strong>Folio:</strong> ${data.folio}<br>
+            <strong>Estatus actual:</strong> <span class="status-pill">${data.estatus}</span><br>
+            <strong>Tipo:</strong> ${data.tipo} · <strong>Fecha de registro:</strong> ${data.fecha}<br>
+            <strong>Área:</strong> ${data.area}
+          `;
+        } else {
+          lookupResult.classList.add('result-error');
+          lookupResult.textContent = data.mensaje || 'No se encontró ningún registro con ese folio.';
+        }
+      } catch (err) {
+        lookupResult.classList.add('result-error');
+        lookupResult.textContent = 'No fue posible consultar el folio en este momento. Intenta de nuevo en unos segundos.';
+      } finally {
+        lookupResult.style.display = 'block';
+        btnConsultar.disabled = false;
+        btnConsultar.textContent = 'Consultar estatus';
       }
-      window.location.href = `formulario-buzon.html?usuario=${perfil}`;
     });
   </script>
 
