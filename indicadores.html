@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indicadores de Mejora - Sistema de Gestión FCyT | UVAQ</title>
+  <style>
+    :root {
+      --uvaq-azul: #003893;
+      --uvaq-azul-oscuro: #00235e;
+      --uvaq-azul-suave: #EBF1FA;
+      --uvaq-amarillo: #F5B800;
+      --fondo-pagina: #F8FAFC;
+      --fondo-sidebar: #F1F5F9;
+      --texto-principal: #1E293B;
+      --texto-secundario: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--fondo-pagina); color: var(--texto-principal); display: flex; flex-direction: column; min-height: 100vh; }
+    .topbar { background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%); border-bottom: 4px solid var(--uvaq-amarillo); color: #fff; height: 64px; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .menu-toggle { background: none; border: none; color: #fff; font-size: 1.35rem; cursor: pointer; padding: 6px 10px; border-radius: 6px; }
+    .brand-mini { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .brand-mini img { width: 40px; height: 40px; background: #fff; border-radius: 50%; padding: 3px; border: 2px solid var(--uvaq-amarillo); object-fit: contain; }
+    .brand-mini span { font-weight: 700; font-size: 1.05rem; }
+    .topbar-nav a { color: rgba(255,255,255,0.92); text-decoration: none; font-weight: 500; }
+    .layout-wrapper { display: flex; flex-grow: 1; }
+    .sidebar { width: 250px; background: var(--fondo-sidebar); border-right: 1px solid #E2E8F0; padding: 22px 14px; flex-shrink: 0; transition: all 0.25s; }
+    .sidebar.collapsed { width: 0; padding: 0; overflow: hidden; border-right: none; }
+    .sidebar-section { margin-bottom: 22px; }
+    .sidebar-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--uvaq-azul); padding: 8px 10px; }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li a { display: block; padding: 8px 12px 8px 18px; color: var(--texto-secundario); text-decoration: none; font-size: 0.88rem; border-radius: 6px; }
+    .sidebar-list li a:hover, .sidebar-list li a.active { background: var(--uvaq-azul-suave); color: var(--uvaq-azul); font-weight: 600; }
+    .content-area { flex-grow: 1; padding: 32px 40px; max-width: 1120px; margin: 0 auto; width: 100%; }
+    h1 { font-size: 1.8rem; color: var(--uvaq-azul-oscuro); margin-bottom: 6px; }
+    .sub { color: var(--texto-secundario); font-size: 0.93rem; margin-bottom: 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .kpi-card { background: #fff; border: 1px solid #D5E2F2; border-top: 4px solid var(--uvaq-azul); border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,56,147,0.05); }
+    .kpi-num { font-size: 2rem; font-weight: 800; color: var(--uvaq-azul-oscuro); }
+    .kpi-label { font-size: 0.86rem; color: var(--texto-secundario); margin-top: 4px; font-weight: 600; }
+    .bars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+    .panel { background: #fff; border: 1px solid #D5E2F2; border-radius: 12px; padding: 22px; }
+    .panel h2 { font-size: 1.08rem; color: var(--uvaq-azul-oscuro); margin-bottom: 14px; }
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 4px; }
+    .bar-track { background: #E2E8F0; border-radius: 6px; height: 10px; overflow: hidden; }
+    .bar-fill { background: linear-gradient(90deg, var(--uvaq-azul) 0%, var(--uvaq-amarillo) 100%); height: 100%; border-radius: 6px; }
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; top: 64px; bottom: 0; left: 0; z-index: 90; }
+      .sidebar.collapsed { width: 0; }
+      .content-area { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="btnMenu">☰</button>
+      <a href="index.html" class="brand-mini">
+        <img src="escudo-uvaq.png" alt="Escudo UVAQ">
+        <span>Sistema de Gestión FCyT · UVAQ</span>
+      </a>
+    </div>
+    <nav class="topbar-nav"><a href="index.html">Inicio</a></nav>
+  </header>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Procesos</div>
+        <ul class="sidebar-list">
+          <li><a href="procesos.html">Mapa General</a></li>
+          <li><a href="procesos.html#col-soporte">Soporte (10)</a></li>
+          <li><a href="procesos.html#col-operativo">Operativo (14)</a></li>
+          <li><a href="procesos.html#col-estrategico">Estratégico (10)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Atención y Mejora</div>
+        <ul class="sidebar-list">
+          <li><a href="buzon.html">Buzón de Quejas y Sugerencias</a></li>
+          <li><a href="directorio.html">Directorio FCyT</a></li>
+          <li><a href="iniciativas.html">Iniciativas Públicas</a></li>
+          <li><a href="indicadores.html" class="active">Indicadores de Mejora</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <h1>Indicadores de Mejora Continua</h1>
+      <p class="sub">Estadísticas agregadas del Buzón FCyT (sin datos personales)</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-num" id="kpiTotal">-</div><div class="kpi-label">Registros recibidos</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="kpiCerrados">-</div><div class="kpi-label">Casos cerrados</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="kpiCierre">-</div><div class="kpi-label">Tasa de cierre</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="kpiAbiertos">-</div><div class="kpi-label">En seguimiento</div></div>
+      </div>
+
+      <div class="bars-grid">
+        <section class="panel">
+          <h2>Por tipo de registro</h2>
+          <div id="chartTipo">Cargando...</div>
+        </section>
+        <section class="panel">
+          <h2>Por área involucrada</h2>
+          <div id="chartArea">Cargando...</div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const URL_GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxSkAa_xfEO6ttk7bgLnoXeIWAC-eshQ2VjJpx1a5uWv5bFTa6KyRrPncgTVLnV_3IszA/exec';
+    document.getElementById('btnMenu').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('collapsed'));
+
+    function renderBars(elId, obj, total) {
+      const el = document.getElementById(elId);
+      const entries = Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) { el.textContent = 'Sin datos aún.'; return; }
+      el.innerHTML = entries.map(([label, val]) => {
+        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+        return `<div class="bar-row"><div class="bar-head"><span>${label}</span><strong>${val} (${pct}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+    }
+
+    fetch(`${URL_GOOGLE_SCRIPT}?vista=indicadores`)
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('kpiTotal').textContent = d.total;
+        document.getElementById('kpiCerrados').textContent = d.cerrados;
+        document.getElementById('kpiCierre').textContent = `${d.porcentajeCierre}%`;
+        document.getElementById('kpiAbiertos').textContent = d.enProceso + d.recibidos + d.escalados;
+        renderBars('chartTipo', d.porTipo, d.total);
+        renderBars('chartArea', d.porArea, d.total);
+      });
+  </script>
+</body>
+</html>
