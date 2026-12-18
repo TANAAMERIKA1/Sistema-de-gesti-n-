@@ -299,6 +299,40 @@
       color: var(--texto-secundario);
     }
 
+    .foro-box {
+      display: none;
+      background-color: var(--uvaq-azul-suave);
+      border: 1px solid var(--borde-suave);
+      border-left: 4px solid var(--uvaq-azul);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+
+    .foro-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--uvaq-azul-oscuro);
+      cursor: pointer;
+    }
+
+    .foro-check-label input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .foro-extra-fields {
+      display: none;
+      margin-top: 14px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .actions-row {
       display: flex;
       align-items: center;
@@ -588,6 +622,19 @@
               </div>
               <textarea id="descripcion" class="form-control" maxlength="1500" placeholder="Redacte con claridad y amplitud su queja, sugerencia, apelación o felicitación..." required></textarea>
               <div class="char-counter"><span id="charCount">0</span> / 1500 caracteres</div>
+
+              <div id="bloqueForo" class="foro-box">
+                <label class="foro-check-label">
+                  <input type="checkbox" id="chkPublicarForo">
+                  <span>¿Deseas proponer que esta sugerencia sea pública en el Foro de Iniciativas para recibir apoyo de la comunidad? (sujeta a revisión)</span>
+                </label>
+
+                <div id="camposForoExtra" class="foro-extra-fields">
+                  <input type="text" id="tituloIniciativa" class="form-control" placeholder="Título breve de tu iniciativa (ej. Compra de osciloscopios)">
+                  <input type="text" id="ideaFondos" class="form-control" placeholder="Idea de financiamiento o impacto esperado (opcional)">
+                  <input type="text" id="autorPublico" class="form-control" placeholder="Nombre o grupo público (ej. Comunidad de Mecatrónica — opcional)">
+                </div>
+              </div>
             </div>
           </div>
 
@@ -677,6 +724,30 @@
       charCount.textContent = descripcion.value.length;
     });
 
+    // Opción para proponer sugerencia en el Foro de Iniciativas
+    const bloqueForo = document.getElementById('bloqueForo');
+    const chkPublicarForo = document.getElementById('chkPublicarForo');
+    const camposForoExtra = document.getElementById('camposForoExtra');
+
+    function actualizarBloqueForo() {
+      const seleccionado = document.querySelector('input[name="tipoRegistro"]:checked');
+      const esSugerencia = seleccionado && seleccionado.value.toLowerCase().includes('sugerencia');
+      bloqueForo.style.display = esSugerencia ? 'block' : 'none';
+      if (!esSugerencia) {
+        chkPublicarForo.checked = false;
+        camposForoExtra.style.display = 'none';
+      }
+    }
+
+    document.querySelectorAll('input[name="tipoRegistro"]').forEach(radio => {
+      radio.addEventListener('change', actualizarBloqueForo);
+    });
+    actualizarBloqueForo();
+
+    chkPublicarForo.addEventListener('change', () => {
+      camposForoExtra.style.display = chkPublicarForo.checked ? 'flex' : 'none';
+    });
+
     const form = document.getElementById('buzonForm');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -714,6 +785,8 @@
         detalleExtraHTML = `<strong>Relación:</strong> ${rel}<br>`;
       }
 
+      const publicarForo = chkPublicarForo.checked;
+
       const payload = {
         folio: folio,
         tipo: tipo,
@@ -724,7 +797,11 @@
         datosExtra: datosExtraTexto,
         area: document.getElementById('areaAtencion').value,
         fechaHechos: fechaInput.value,
-        descripcion: descripcion.value
+        descripcion: descripcion.value,
+        publicarForo: publicarForo,
+        tituloIniciativa: document.getElementById('tituloIniciativa').value.trim(),
+        ideaFondos: document.getElementById('ideaFondos').value.trim(),
+        autorPublico: document.getElementById('autorPublico').value.trim()
       };
 
       try {
@@ -743,6 +820,7 @@
           ${detalleExtraHTML}
           <strong>Correo de contacto:</strong> ${payload.correo} · <strong>Tel:</strong> ${payload.telefono}<br>
           <strong>Área involucrada:</strong> ${payload.area}<br>
+          ${publicarForo ? '<strong>Foro de Iniciativas:</strong> Propuesta enviada a revisión para publicación<br>' : ''}
           <hr style="margin: 10px 0; border: none; border-top: 1px solid #E2E8F0;">
           <strong>Descripción registrada:</strong><br>
           <span style="color: #334155;">${payload.descripcion}</span>
@@ -761,3 +839,4 @@
 
 </body>
 </html>
+```[cite: 9]
