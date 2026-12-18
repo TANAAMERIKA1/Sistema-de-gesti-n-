@@ -602,8 +602,7 @@
   </main>
 
   <script>
-    // 👇 PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT (/exec)
-    const URL_GOOGLE_SCRIPT = 'PEGA_AQUI_TU_URL_EXEC';
+    const URL_GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxSkAa_xfEO6ttk7bgLnoXeIWAC-eshQ2VjJpx1a5uWv5bFTa6KyRrPncgTVLnV_3IszA/exec';
 
     const params = new URLSearchParams(window.location.search);
     const perfilInicial = params.get('usuario') || 'estudiante';
@@ -711,6 +710,7 @@
       try {
         await fetch(URL_GOOGLE_SCRIPT, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
