@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro para Docentes - Buzón FCyT | UVAQ</title>
+  <style>
+    :root {
+      --uvaq-azul: #003893;
+      --uvaq-azul-oscuro: #00235e;
+      --uvaq-azul-suave: #EBF1FA;
+      --uvaq-amarillo: #F5B800;
+      --uvaq-blanco: #FFFFFF;
+      --fondo-pagina: #F8FAFC;
+      --borde-suave: #CBD5E1;
+      --texto-principal: #1E293B;
+      --texto-secundario: #475569;
+      --verde-ok: #15803D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo-pagina);
+      color: var(--texto-principal);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%);
+      border-bottom: 4px solid var(--uvaq-amarillo);
+      color: var(--uvaq-blanco);
+      min-height: 64px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 35, 94, 0.14);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--uvaq-blanco);
+    }
+
+    .brand-mini img {
+      width: 40px;
+      height: 40px;
+      background: var(--uvaq-blanco);
+      border-radius: 50%;
+      padding: 3px;
+      border: 2px solid var(--uvaq-amarillo);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-mini span {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .topbar-nav a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--uvaq-amarillo);
+    }
+
+    .main-wrapper {
+      flex-grow: 1;
+      padding: 28px 16px 48px 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .form-card {
+      background: var(--uvaq-blanco);
+      border: 1px solid #D5E2F2;
+      border-radius: 12px;
+      max-width: 960px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0, 56, 147, 0.07);
+    }
+
+    .card-top-banner {
+      background-color: #F1F5F9;
+      border-bottom: 2px solid var(--uvaq-amarillo);
+      padding: 15px 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: 0.6px;
+      color: var(--uvaq-azul-oscuro);
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 30px 38px 38px 38px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .header-meta img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .profile-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--uvaq-azul-suave);
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    .profile-badge span {
+      color: var(--uvaq-azul);
+    }
+
+    .intro-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--texto-principal);
+      margin-bottom: 8px;
+    }
+
+    .privacy-note {
+      font-size: 0.91rem;
+      color: var(--texto-secundario);
+      line-height: 1.55;
+      margin-bottom: 24px;
+      background-color: #F8FAFC;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border-left: 3px solid var(--uvaq-amarillo);
+    }
+
+    .section-divider {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--uvaq-azul);
+      margin: 24px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 22px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--texto-principal);
+    }
+
+    .req {
+      color: #DC2626;
+      margin-left: 2px;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--texto-secundario);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      color: var(--texto-principal);
+      background-color: var(--uvaq-blanco);
+      border: 1px solid var(--borde-suave);
+      border-radius: 7px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--uvaq-azul);
+      box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.1);
+    }
+
+    .type-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .type-pill-option input {
+      display: none;
+    }
+
+    .type-pill-option span {
+      display: block;
+      text-align: center;
+      padding: 10px 8px;
+      border: 1px solid var(--borde-suave);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--texto-secundario);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .type-pill-option input:checked + span {
+      background-color: var(--uvaq-azul);
+      border-color: var(--uvaq-azul);
+      color: var(--uvaq-blanco);
+      box-shadow: 0 3px 10px rgba(0, 56, 147, 0.2);
+    }
+
+    .writing-tips {
+      background-color: var(--uvaq-azul-suave);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: var(--uvaq-azul-oscuro);
+      margin-bottom: 8px;
+    }
+
+    .writing-tips strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .writing-tips ul {
+      margin-left: 18px;
+      line-height: 1.45;
+    }
+
+    textarea.form-control {
+      min-height: 145px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--texto-secundario);
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn-submit {
+      background-color: var(--uvaq-azul);
+      color: var(--uvaq-blanco);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 7px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-back {
+      background-color: #64748B;
+      color: var(--uvaq-blanco);
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 7px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover {
+      background-color: #475569;
+    }
+
+    .success-panel {
+      display: none;
+      text-align: center;
+      padding: 36px 22px;
+    }
+
+    .folio-badge {
+      display: inline-block;
+      background-color: var(--uvaq-azul-suave);
+      border: 2px dashed var(--uvaq-azul);
+      color: var(--uvaq-azul-oscuro);
+      font-size: 1.3rem;
+      font-weight: 800;
+      padding: 12px 28px;
+      border-radius: 10px;
+      margin: 18px 0;
+      letter-spacing: 1px;
+    }
+
+    .summary-box {
+      text-align: left;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 20px 22px;
+      max-width: 640px;
+      margin: 18px auto 26px auto;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        padding: 10px 16px;
+      }
+      .brand-mini span {
+        font-size: 0.92rem;
+      }
+      .card-body {
+        padding: 22px 16px 28px 16px;
+      }
+      .header-meta {
+        justify-content: center;
+        text-align: center;
+      }
+      .profile-badge {
+        width: 100%;
+        justify-content: center;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .type-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .actions-row .btn-submit,
+      .actions-row .btn-back {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand-mini">
+      <img src="escudo-uvaq.png" alt="Escudo UVAQ">
+      <span>Sistema de Gestión FCyT · UVAQ</span>
+    </a>
+
+    <nav class="topbar-nav">
+      <a href="procesos.html">Mapa de Procesos</a>
+    </nav>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="form-card">
+      <div class="card-top-banner">QUEJA, SUGERENCIA, APELACIÓN O FELICITACIÓN · DOCENTES</div>
+
+      <div class="card-body" id="formContainer">
+        <div class="header-meta">
+          <img src="LOGO-FCYT.png" alt="Logo Facultad de Ciencia y Tecnología UVAQ">
+          <div class="profile-badge">
+            <span>Perfil activo:</span> Docente
+          </div>
+        </div>
+
+        <h1 class="intro-title">Complete los datos y escriba su registro:</h1>
+        <p class="privacy-note">
+          Le informamos que los datos que nos proporcione serán tratados con estricta confidencialidad; su registro tiene fines de mejora continua y contacto institucional para dar respuesta y seguimiento formal a su solicitud.
+        </p>
+
+        <form id="buzonDocentesForm">
+          <div class="section-divider">1. Datos de identificación y contacto</div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="nombre">Nombre Completo <span class="req">*</span></label>
+              <input type="text" id="nombre" class="form-control" placeholder="Nombre(s) y Apellidos" required>
+            </div>
+
+            <div class="form-group">
+              <label for="correo">Correo Electrónico Institucional <span class="req">*</span></label>
+              <input type="email" id="correo" class="form-control" placeholder="ejemplo@uvaq.edu.mx" required>
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono <span class="req">*</span></label>
+              <input type="tel" id="telefono" class="form-control" placeholder="Teléfono a 10 dígitos" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" title="Ingresa exactamente 10 dígitos numéricos" required>
+            </div>
+          </div>
+
+          <div class="section-divider">2. Datos académicos del docente</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="numEmpleado">Número de Empleado (Opcional)</label>
+              <input type="text" id="numEmpleado" class="form-control" placeholder="Clave o ID institucional">
+            </div>
+
+            <div class="form-group">
+              <label for="academia">Academia o Área de Adscripción <span class="req">*</span></label>
+              <input type="text" id="academia" class="form-control" placeholder="Ej. Ciencias Básicas, Sistemas, Mecatrónica..." required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="programaRelacionado">Programa académico relacionado <span class="req">*</span></label>
+              <select id="programaRelacionado" class="form-control" required>
+                <option value="" selected disabled>Seleccione una opción</option>
+                <option value="Ingeniería en Sistemas y Seguridad Informática">Ingeniería en Sistemas y Seguridad Informática</option>
+                <option value="Ingeniería Industrial en Calidad y Productividad">Ingeniería Industrial en Calidad y Productividad</option>
+                <option value="Ingeniería Mecatrónica">Ingeniería Mecatrónica</option>
+                <option value="General / Todos los programas">General / Todos los programas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-divider">3. Desarrollo y atención de su solicitud</div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>Tipo de registro <span class="req">*</span></label>
+              <div class="type-pills">
+                <label class="type-pill-option">
+                  <input type="radio" name="tipoRegistro" value="Queja" required checked>
+                  <span>Queja</span>
+                </label>
+                <label class="type-pill-option">
+                  <input type="radio" name="tipoRegistro" value="Sugerencia">
+                  <span>Sugerencia</span>
+                </label>
+                <label class="type-pill-option">
+                  <input type="radio" name="tipoRegistro" value="Apelación">
+                  <span>Apelación</span>
+                </label>
+                <label class="type-pill-option">
+                  <input type="radio" name="tipoRegistro" value="Felicitación">
+                  <span>Felicitación</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="areaAtencion">Área o ámbito involucrado <span class="req">*</span></label>
+              <select id="areaAtencion" class="form-control" required>
+                <option value="" selected disabled>Seleccione el área correspondiente</option>
+                <option value="Coordinación Académica / Dirección">Coordinación Académica / Dirección</option>
+                <option value="Laboratorios, Talleres y Cómputo">Laboratorios, Talleres y Cómputo</option>
+                <option value="Aulas, Equipamiento e Instalaciones">Aulas, Equipamiento e Instalaciones</option>
+                <option value="Plataformas y Soporte Tecnológico">Plataformas y Soporte Tecnológico</option>
+                <option value="Gestión Escolar y Trámites Docentes">Gestión Escolar y Trámites Docentes</option>
+                <option value="Desarrollo Docente y Capacitación">Desarrollo Docente y Capacitación</option>
+                <option value="Otro ámbito">Otro ámbito</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fechaHechos">Fecha aproximada del suceso</label>
+              <input type="date" id="fechaHechos" class="form-control">
+              <span class="field-hint">Solo fechas dentro del último año y hasta el día de hoy.</span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="descripcion">Descripción detallada <span class="req">*</span></label>
+              <div class="writing-tips">
+                <strong>Para brindarte una mejor atención, te sugerimos incluir:</strong>
+                <ul>
+                  <li>¿Qué sucedió o cuál es tu propuesta de mejora?</li>
+                  <li>Materia, grupo, aula o laboratorio relacionado (si aplica).</li>
+                  <li>¿Qué solución, recurso o seguimiento esperas obtener?</li>
+                </ul>
+              </div>
+              <textarea id="descripcion" class="form-control" maxlength="1500" placeholder="Redacte con claridad y amplitud su queja, sugerencia, apelación o felicitación..." required></textarea>
+              <div class="char-counter"><span id="charCount">0</span> / 1500 caracteres</div>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn-submit">Enviar registro</button>
+            <a href="buzon-inicio.html" class="btn-back">Regresar</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="success-panel" id="successPanel">
+        <h2 style="color: var(--verde-ok); font-size: 1.5rem; margin-bottom: 8px;">¡Registro recibido correctamente!</h2>
+        <p style="color: var(--texto-secundario);">Conserva tu folio institucional para dar seguimiento a la atención de tu solicitud:</p>
+        
+        <div class="folio-badge" id="folioGenerado">FCYT-2026-0000</div>
+
+        <div class="summary-box" id="resumenEnvio"></div>
+
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" onclick="window.print()" class="btn-submit">Imprimir / Guardar comprobante</button>
+          <a href="buzon.html" class="btn-back">Volver al Buzón FCyT</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const URL_GOOGLE_SCRIPT = 'https://script.google.com/macros/s/AKfycbxSkAa_xfEO6ttk7bgLnoXeIWAC-eshQ2VjJpx1a5uWv5bFTa6KyRrPncgTVLnV_3IszA/exec';
+
+    // Validación de fecha coherente: mínimo hace 1 año, máximo hoy
+    const fechaInput = document.getElementById('fechaHechos');
+    const hoy = new Date();
+    const hoyISO = hoy.toISOString().split('T')[0];
+    const haceUnAnio = new Date();
+    haceUnAnio.setFullYear(hoy.getFullYear() - 1);
+    const minISO = haceUnAnio.toISOString().split('T')[0];
+    fechaInput.max = hoyISO;
+    fechaInput.min = minISO;
+
+    // Solo números en teléfono
+    document.getElementById('telefono').addEventListener('input', function() {
+      this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+    // Contador de caracteres
+    const descripcion = document.getElementById('descripcion');
+    const charCount = document.getElementById('charCount');
+    descripcion.addEventListener('input', () => {
+      charCount.textContent = descripcion.value.length;
+    });
+
+    // Envío a Google Sheets
+    const form = document.getElementById('buzonDocentesForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (fechaInput.value && (fechaInput.value > hoyISO || fechaInput.value < minISO)) {
+        alert('Por favor, selecciona una fecha del suceso válida (dentro del último año y no posterior a hoy).');
+        fechaInput.focus();
+        return;
+      }
+
+      const btnSubmit = form.querySelector('.btn-submit');
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Enviando registro...';
+
+      const folio = `FCYT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const tipo = document.querySelector('input[name="tipoRegistro"]:checked').value;
+      const numEmp = document.getElementById('numEmpleado').value.trim();
+      const academia = document.getElementById('academia').value.trim();
+      const programa = document.getElementById('programaRelacionado').value;
+
+      const partesExtra = [];
+      if (numEmp) partesExtra.push(`No. Empleado: ${numEmp}`);
+      partesExtra.push(`Academia: ${academia}`);
+      partesExtra.push(`Programa: ${programa}`);
+
+      const payload = {
+        folio: folio,
+        tipo: tipo,
+        perfil: 'Docente',
+        nombre: document.getElementById('nombre').value.trim(),
+        correo: document.getElementById('correo').value.trim(),
+        telefono: document.getElementById('telefono').value,
+        datosExtra: partesExtra.join(' | '),
+        area: document.getElementById('areaAtencion').value,
+        fechaHechos: fechaInput.value,
+        descripcion: descripcion.value.trim()
+      };
+
+      try {
+        await fetch(URL_GOOGLE_SCRIPT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        document.getElementById('folioGenerado').textContent = folio;
+        document.getElementById('resumenEnvio').innerHTML = `
+          <strong>Tipo de registro:</strong> ${tipo}<br>
+          <strong>Perfil:</strong> Docente<br>
+          <strong>Solicitante:</strong> ${payload.nombre}<br>
+          ${numEmp ? `<strong>No. de Empleado:</strong> ${numEmp}<br>` : ''}
+          <strong>Academia:</strong> ${academia}<br>
+          <strong>Programa relacionado:</strong> ${programa}<br>
+          <strong>Correo de contacto:</strong> ${payload.correo} · <strong>Tel:</strong> ${payload.telefono}<br>
+          <strong>Área involucrada:</strong> ${payload.area}<br>
+          <hr style="margin: 10px 0; border: none; border-top: 1px solid #E2E8F0;">
+          <strong>Descripción registrada:</strong><br>
+          <span style="color: #334155;">${payload.descripcion}</span>
+        `;
+
+        document.getElementById('formContainer').style.display = 'none';
+        document.getElementById('successPanel').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        alert('Ocurrió un problema de conexión al enviar tu registro. Intenta nuevamente.');
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Enviar registro';
+      }
+    });
+  </script>
+
+</body>
+</html>
