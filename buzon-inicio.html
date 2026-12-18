@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio Buzón - Sistema de Gestión FCyT | UVAQ</title>
+  <style>
+    :root {
+      --uvaq-azul: #003893;
+      --uvaq-azul-oscuro: #00235e;
+      --uvaq-azul-suave: #EBF1FA;
+      --uvaq-amarillo: #F5B800;
+      --uvaq-blanco: #FFFFFF;
+      --fondo-pagina: #F8FAFC;
+      --borde-suave: #CBD5E1;
+      --texto-principal: #1E293B;
+      --texto-secundario: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--fondo-pagina);
+      color: var(--texto-principal);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--uvaq-azul-oscuro) 0%, var(--uvaq-azul) 100%);
+      border-bottom: 4px solid var(--uvaq-amarillo);
+      color: var(--uvaq-blanco);
+      height: 64px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0, 35, 94, 0.14);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--uvaq-blanco);
+    }
+
+    .brand-mini img {
+      width: 40px;
+      height: 40px;
+      background: var(--uvaq-blanco);
+      border-radius: 50%;
+      padding: 3px;
+      border: 2px solid var(--uvaq-amarillo);
+      object-fit: contain;
+    }
+
+    .brand-mini span {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .topbar-nav a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--uvaq-amarillo);
+    }
+
+    .main-wrapper {
+      flex-grow: 1;
+      padding: 36px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .form-welcome-card {
+      background: var(--uvaq-blanco);
+      border: 1px solid #D5E2F2;
+      border-radius: 12px;
+      max-width: 880px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(0, 56, 147, 0.07);
+    }
+
+    .card-top-banner {
+      background-color: #F1F5F9;
+      border-bottom: 2px solid var(--uvaq-amarillo);
+      padding: 15px 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      color: var(--uvaq-azul-oscuro);
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 38px 46px 48px 46px;
+    }
+
+    .logo-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .logo-header img {
+      max-width: 340px;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .welcome-heading {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--uvaq-azul);
+      margin-bottom: 10px;
+    }
+
+    .welcome-text {
+      font-size: 0.98rem;
+      color: var(--texto-principal);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .highlight-box {
+      background-color: var(--uvaq-azul-suave);
+      border-left: 4px solid var(--uvaq-azul);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .highlight-box p {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    .instruction-text {
+      text-align: center;
+      font-size: 0.96rem;
+      color: var(--texto-secundario);
+      margin-bottom: 20px;
+    }
+
+    .selector-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .selector-row label {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--texto-principal);
+    }
+
+    .user-select {
+      padding: 11px 16px;
+      min-width: 220px;
+      font-size: 0.96rem;
+      color: var(--texto-principal);
+      background-color: var(--uvaq-blanco);
+      border: 1px solid var(--borde-suave);
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .user-select:focus {
+      border-color: var(--uvaq-azul);
+      box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.12);
+    }
+
+    .btn-cuestionario {
+      background-color: var(--uvaq-azul);
+      color: var(--uvaq-blanco);
+      border: none;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cuestionario:hover {
+      background-color: var(--uvaq-amarillo);
+      color: var(--uvaq-azul-oscuro);
+    }
+
+    .error-msg {
+      text-align: center;
+      color: #DC2626;
+      font-size: 0.88rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .card-body {
+        padding: 26px 20px 34px 20px;
+      }
+      .user-select, .btn-cuestionario {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand-mini">
+      <img src="escudo-uvaq.png" alt="Escudo UVAQ">
+      <span>Sistema de Gestión FCyT · UVAQ</span>
+    </a>
+
+    <nav class="topbar-nav">
+      <a href="buzon.html">← Regresar</a>
+    </nav>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="form-welcome-card">
+      <div class="card-top-banner">INICIO</div>
+
+      <div class="card-body">
+        <div class="logo-header">
+          <img src="LOGO-FCYT.png" alt="UVAQ Facultad de Ciencia y Tecnología">
+        </div>
+
+        <h2 class="welcome-heading">¡Bienvenido!</h2>
+        <p class="welcome-text">
+          En este espacio la Facultad de Ciencia y Tecnología de la Universidad Vasco de Quiroga se complace en conocer tus quejas, sugerencias, felicitaciones y apelaciones para mejorar la calidad de las instalaciones, los procesos académicos y el trato a nuestra comunidad.
+        </p>
+
+        <div class="highlight-box">
+          <p>¡Nos interesa saber tu opinión!</p>
+        </div>
+
+        <p class="instruction-text">
+          Seleccione, por favor, el tipo de usuario que le corresponde para redactar su registro.
+        </p>
+
+        <div class="selector-row">
+          <label for="tipoUsuario">Usuario:</label>
+          <select id="tipoUsuario" class="user-select">
+            <option value="" selected disabled>Eres...</option>
+            <option value="estudiante">Estudiante</option>
+            <option value="docente">Docente</option>
+            <option value="otro">Otro</option>
+          </select>
+          <button type="button" id="btnContinuar" class="btn-cuestionario">Ir al cuestionario</button>
+        </div>
+
+        <p class="error-msg" id="errorMsg">Por favor, selecciona un tipo de usuario antes de continuar.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const btnContinuar = document.getElementById('btnContinuar');
+    const selectUsuario = document.getElementById('tipoUsuario');
+    const errorMsg = document.getElementById('errorMsg');
+
+    selectUsuario.addEventListener('change', () => {
+      errorMsg.style.display = 'none';
+    });
+
+    btnContinuar.addEventListener('click', () => {
+      const perfil = selectUsuario.value;
+      if (!perfil) {
+        errorMsg.style.display = 'block';
+        return;
+      }
+      window.location.href = `formulario-buzon.html?usuario=${perfil}`;
+    });
+  </script>
+
+</body>
+</html>
